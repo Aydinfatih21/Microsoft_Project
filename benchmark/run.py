@@ -1,0 +1,173 @@
+"""Compare the first version of this project with the current one on synthetic documents.
+
+    python -m benchmark.run                                   # keyword search only, no model needed
+    python -m benchmark.run --models qwen2.5:1.5b gemma3:4b   # whole pipeline, needs a model server
+
+The server address and the embedding model come from LLM_BASE_URL and EMBED_MODEL.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+
+from examples.make_example import records
+from localrag.assistant import Assistant
+from localrag.config import Settings
+from localrag.documents import load
+from localrag.llm import LocalModel
+from localrag.retrieval import Index
+from localrag.store import Store
+
+from . import first_version
+from .questions import Question, judge, questions
+
+HERE = Path(__file__).resolve().parent
+FILES = sorted((HERE.parent / "examples").glob("ornek_*"))
+SEARCHABLE = ("name", "typed", "date", "text")
+K = 3
+
+
+def first_version_chunks() -> tuple[list[str], list[str]]:
+    chunks, sources = [], []
+    for path in FILES:
+        data = path.read_bytes()
+        new = first_version.pdf_chunks(data) if path.suffix == ".pdf" else first_version.chunk_text(data.decode())
+        chunks += new
+        sources += [path.name] * len(new)
+    return chunks, sources
+
+
+def retrieval(search: Callable[[Question], list[str]]) -> dict[str, dict[str, float]]:
+    """Is the answer among the K chunks that the model sees? How many other people are in there?"""
+    people = [(r["Ad"], r["Soyad"]) for r in records()]
+    results: dict[str, list[tuple[bool, int, int]]] = {}
+    for q in questions():
+        if q.group not in SEARCHABLE:
+            continue
+        context = [" ".join(c.split()) for c in search(q)]
+        if q.person:
+            wanted = (q.person["Ad"], q.person["Soyad"])
+            found = any(q.passage in c and all(name in c for name in wanted) for c in context)
+        else:
+            wanted = None
+            found = any(q.passage in c for c in context)
+        others = sum(p != wanted and any(p[0] in c and p[1] in c for c in context) for p in people)
+        results.setdefault(q.group, []).append((found, others, sum(map(len, context))))
+    results["all"] = [row for rows in results.values() for row in rows]
+    return {
+        group: {
+            "questions": len(rows),
+            "answer_found": sum(found for found, _, _ in rows),
+            "other_people": round(float(np.mean([others for _, others, _ in rows])), 1),
+            "context_characters": round(float(np.mean([size for _, _, size in rows]))),
+        }
+        for group, rows in results.items()
+    }
+
+
+def answers(ask: Callable[[str], tuple[str, bool]]) -> tuple[dict[str, dict[str, int]], list[dict[str, str]]]:
+    """Ask every question and count correct, declined and wrong replies."""
+    summary: dict[str, Counter[str]] = {}
+    replies = []
+    for q in questions():
+        reply, declined = ask(q.text)
+        verdict = judge(q, reply, declined)
+        summary.setdefault(q.group, Counter())[verdict] += 1
+        replies.append({"group": q.group, "question": q.text, "reply": reply, "verdict": verdict})
+    summary["all"] = sum(summary.values(), Counter())
+    return {g: {v: c[v] for v in ("correct", "declined", "wrong")} for g, c in summary.items()}, replies
+
+
+def cosines(vectors: np.ndarray, vector: np.ndarray) -> np.ndarray:
+    return vectors @ vector / (np.linalg.norm(vectors, axis=1) * np.linalg.norm(vector))
+
+
+def keyword_report() -> dict:
+    old, _ = first_version_chunks()
+    new = [c for path in FILES for c in load(path.name, path.read_bytes())]
+    index = Index(new)
+    return {
+        "chunks": {"first_version": len(old), "current": len(new)},
+        "retrieval_keywords_only": {
+            "first_version": retrieval(lambda q: [old[i] for i in first_version.search(q.text, old, [0] * len(old))]),
+            "current": retrieval(lambda q: [h.chunk.content for h in index.search(q.text, k=K)]),
+        },
+    }
+
+
+def model_report(chat_models: list[str], note: str) -> dict:
+    """The first version runs with the first chat model only, the current one with all of them."""
+    settings = Settings()
+    model = LocalModel(settings)
+    old, sources = first_version_chunks()
+    print(f"embedding {len(old)} chunks of the first version", flush=True)
+    old_vectors = model.embed(old)
+    store = Store(":memory:")
+    for path in FILES:
+        print(f"adding {path.name}", flush=True)
+        Assistant(store, model).add_file(path.name, path.read_bytes())
+    index = Index(*store.load())
+    asked = {q.text: v for q, v in zip(questions(), model.embed([q.text for q in questions()]))}
+
+    def search(weight: float):
+        return lambda q: [h.chunk.content for h in index.search(q.text, asked[q.text], K, weight)]
+
+    report = {
+        "environment": note,
+        "embedding_model": settings.embed_model,
+        "chunks": {"first_version": len(old), "current": len(index.chunks)},
+        "retrieval": {
+            "first_version": retrieval(
+                lambda q: [old[i] for i in first_version.search(q.text, old, cosines(old_vectors, asked[q.text]))]
+            ),
+            "current, embeddings only": retrieval(search(0.0)),
+            "current, keywords only": retrieval(search(1.0)),
+            "current": retrieval(search(0.5)),
+        },
+        "answers": {},
+        "replies": {},
+    }
+    for name in chat_models:
+        chat = LocalModel(replace(settings, chat_model=name))
+        assistant = Assistant(store, chat)
+
+        def ask_first(text: str, chat=chat) -> tuple[str, bool]:
+            return first_version.answer(text, old, sources, cosines(old_vectors, asked[text]), chat.chat)
+
+        def ask_current(text: str, assistant=assistant) -> tuple[str, bool]:
+            answer = assistant.ask(text)
+            return answer.text, answer.how == "none"
+
+        for version, ask in (("first_version", ask_first), ("current", ask_current)):
+            if version == "first_version" and name != chat_models[0]:
+                continue
+            start = time.time()
+            summary, replies = answers(ask)
+            key = f"{version}, {name}"
+            seconds = round((time.time() - start) / len(replies), 1)
+            report["answers"][key] = {"seconds_per_question": seconds, **summary}
+            report["replies"][key] = replies
+            print(key, json.dumps(report["answers"][key]), flush=True)
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--models", nargs="+", metavar="CHAT_MODEL", help="also ask these chat models every question")
+    parser.add_argument("--note", default="", help="describe the server and the computer, stored with the results")
+    args = parser.parse_args()
+    report = model_report(args.models, args.note) if args.models else keyword_report()
+    path = HERE / ("results_models.json" if args.models else "results_keywords.json")
+    path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k != "replies"}, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,44 @@
+# Measures the whole pipeline with real models on a GitHub runner. To measure again, push a
+# branch whose name starts with bench/. The results are committed to that branch.
+name: benchmark
+on:
+  push:
+    branches: ["bench/**"]
+permissions:
+  contents: write
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      LLM_BASE_URL: http://127.0.0.1:11434/v1
+      EMBED_MODEL: qwen3-embedding:0.6b
+      CHAT_MODEL: qwen2.5:1.5b
+      CHAT_MODELS: qwen2.5:1.5b qwen2.5:3b gemma3:4b
+      OLLAMA_CONTEXT_LENGTH: 8192
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt playwright
+      - run: playwright install --with-deps chromium
+      - name: Start Ollama and download the models
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 60 sh -c 'until ollama list; do sleep 1; done'
+          for model in $EMBED_MODEL $CHAT_MODELS; do ollama pull "$model"; done
+          ollama list
+      - name: Benchmark
+        run: python -m benchmark.run --models $CHAT_MODELS --note "$(ollama --version), GitHub runner with $(nproc) CPU cores"
+      - name: Screenshot
+        run: python docs/screenshot.py docs/screenshot.png
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmark/results_models.json docs/screenshot.png
+          git commit -m "Results of benchmark run ${{ github.run_id }}"
+          git push

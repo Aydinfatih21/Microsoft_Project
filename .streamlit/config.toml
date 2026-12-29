@@ -1,0 +1,13 @@
+# The documents are private. By default Streamlit listens on every network interface
+# and sends usage statistics. Both are switched off here.
+[server]
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#1f6f5c"

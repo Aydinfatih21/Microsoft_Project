@@ -1,0 +1,72 @@
+{
+ "chunks": {
+  "first_version": 129,
+  "current": 56
+ },
+ "retrieval_keywords_only": {
+  "first_version": {
+   "name": {
+    "questions": 12,
+    "answer_found": 8,
+    "other_people": 21.3,
+    "context_characters": 9639
+   },
+   "typed": {
+    "questions": 10,
+    "answer_found": 5,
+    "other_people": 17.1,
+    "context_characters": 5523
+   },
+   "date": {
+    "questions": 12,
+    "answer_found": 0,
+    "other_people": 1.0,
+    "context_characters": 1768
+   },
+   "text": {
+    "questions": 26,
+    "answer_found": 22,
+    "other_people": 0.0,
+    "context_characters": 2210
+   },
+   "all": {
+    "questions": 60,
+    "answer_found": 35,
+    "other_people": 7.3,
+    "context_characters": 4160
+   }
+  },
+  "current": {
+   "name": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 2.0,
+    "context_characters": 402
+   },
+   "typed": {
+    "questions": 10,
+    "answer_found": 10,
+    "other_people": 2.0,
+    "context_characters": 402
+   },
+   "date": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 0.0,
+    "context_characters": 1594
+   },
+   "text": {
+    "questions": 26,
+    "answer_found": 24,
+    "other_people": 0.2,
+    "context_characters": 2037
+   },
+   "all": {
+    "questions": 60,
+    "answer_found": 58,
+    "other_people": 0.8,
+    "context_characters": 1349
+   }
+  }
+ }
+}
