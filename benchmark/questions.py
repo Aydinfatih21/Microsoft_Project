@@ -54,6 +54,31 @@ def _pattern(pattern: str) -> Callable[[str], bool]:
     return lambda reply: re.search(pattern, reply) is not None
 
 
+def table_questions(
+    rows: list[dict[str, str]], ask: dict[str, str], typed: tuple[str, str], date: tuple[str, str]
+) -> list[Question]:
+    """Questions about single rows of a table. `ask` maps a column to the end of a question,
+    `typed` and `date` are pairs of a column and the end of a question."""
+    out = []
+    for i, r in enumerate(rows[::4]):
+        column = list(ask)[i % len(ask)]
+        text = f"{r['Ad']} {genitive(r['Soyad'])} {ask[column]}"
+        out.append(Question("name", text, _only_value(rows, column, r[column]), r[column], r))
+
+    column, ending = typed  # typed quickly: no capitals, no Turkish letters, no apostrophe
+    for r in rows[1::5]:
+        text = f"{fold(r['Ad'] + ' ' + genitive(r['Soyad'])).replace(chr(39), '')} {ending}"
+        out.append(Question("typed", text, _only_value(rows, column, r[column]), r[column], r))
+
+    column, ending = date
+    assert max(Counter(r[column] for r in rows).values()) == 1
+    for i, r in enumerate(rows[2::4]):
+        day, month, year = r[column].split(".")
+        words = f"{int(day)} {MONTHS[int(month) - 1]} {year}"
+        out.append(Question("date", f"{words if i % 2 else r[column]} {ending}", _only_person(rows, r), r["Soyad"], r))
+    return out
+
+
 # (question, passage that answers it, pattern of a right reply). The wording differs from the text on purpose.
 TEXT = [
     ("Randevumu en geç ne zaman iptal edebilirim?", "en geç 24 saat önce iptal", r"\b24 saat"),
@@ -101,30 +126,14 @@ UNANSWERABLE = [
 
 def questions() -> list[Question]:
     rows = records()
-    assert max(Counter(r["Sonraki Randevu"] for r in rows).values()) == 1
     assert ("Defne", "Kurgu") not in {(r["Ad"], r["Soyad"]) for r in rows}
-    out = []
-
-    ask = {
-        "Şikayet": "şikayeti nedir?",
-        "Sonraki Randevu": "sonraki randevusu ne zaman?",
-        "Ödeme": "ödeme durumu nedir?",
-    }
-    for i, r in enumerate(rows[::4]):
-        column = list(ask)[i % 3]
-        text = f"{r['Ad']} {genitive(r['Soyad'])} {ask[column]}"
-        out.append(Question("name", text, _only_value(rows, column, r[column]), r[column], r))
-
-    for r in rows[1::5]:  # typed quickly: no capitals, no Turkish letters, no apostrophe
-        text = fold(f"{r['Ad']} {genitive(r['Soyad'])}").replace("'", "") + " sikayeti ne"
-        out.append(Question("typed", text, _only_value(rows, "Şikayet", r["Şikayet"]), r["Şikayet"], r))
-
-    for i, r in enumerate(rows[2::4]):
-        day, month, year = r["Sonraki Randevu"].split(".")
-        date = f"{int(day)} {MONTHS[int(month) - 1]} {year}" if i % 2 else r["Sonraki Randevu"]
-        text = f"{date} günü kimin randevusu var?"
-        out.append(Question("date", text, _only_person(rows, r), r["Soyad"], r))
-
+    out = table_questions(
+        rows,
+        ask={"Şikayet": "şikayeti nedir?", "Sonraki Randevu": "sonraki randevusu ne zaman?",
+             "Ödeme": "ödeme durumu nedir?"},
+        typed=("Şikayet", "sikayeti ne"),
+        date=("Sonraki Randevu", "günü kimin randevusu var?"),
+    )  # fmt: skip
     out += [Question("text", text, _pattern(pattern), passage) for text, passage, pattern in TEXT]
 
     def number(**wanted: str) -> Callable[[str], bool]:

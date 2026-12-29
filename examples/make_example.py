@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import io
 import random
 from pathlib import Path
 
@@ -44,13 +45,27 @@ def records(n: int = 48, seed: int = 7) -> list[dict[str, str]]:
     return out
 
 
-def make_pdf(path: Path, rows: list[dict[str, str]], repeat_header: bool = True) -> None:
+def register_fonts() -> None:
+    """The built-in PDF fonts have no ğ, ş, ı or İ."""
     fonts = Path(matplotlib.get_data_path()) / "fonts/ttf"
     pdfmetrics.registerFont(TTFont("DejaVu", fonts / "DejaVuSans.ttf"))
     pdfmetrics.registerFont(TTFont("DejaVu-Bold", fonts / "DejaVuSans-Bold.ttf"))
+
+
+def text_pdf(paragraphs: list[str]) -> bytes:
+    """A PDF with running text and no table."""
+    register_fonts()
+    style = ParagraphStyle("text", fontName="DejaVu", fontSize=10, leading=14, spaceAfter=8)
+    buffer = io.BytesIO()
+    SimpleDocTemplate(buffer, pagesize=A4, invariant=1).build([Paragraph(p, style) for p in paragraphs])
+    return buffer.getvalue()
+
+
+def make_pdf(path: Path, rows: list[dict[str, str]], repeat_header: bool = True) -> None:
+    register_fonts()
     title = ParagraphStyle("title", fontName="DejaVu-Bold", fontSize=14, leading=20)
     note = ParagraphStyle("note", fontName="DejaVu", fontSize=9, leading=13, textColor=colors.HexColor("#a33000"))
-    table = Table([COLUMNS, *([r[c] for c in COLUMNS] for r in rows)], repeatRows=int(repeat_header),
+    table = Table([list(rows[0]), *(list(r.values()) for r in rows)], repeatRows=int(repeat_header),
                   colWidths=[60, 80, 100, 130, 90, 120, 80])  # fmt: skip
     # Horizontal lines only, like many real reports: columns are visible by alignment alone.
     table.setStyle(TableStyle([

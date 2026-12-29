@@ -21,6 +21,7 @@ class Hit:
     score: float
     keyword: float  # BM25, 0 if no word matches
     cosine: float
+    terms: frozenset[str] = frozenset()  # the search terms of the question that occur in the chunk
 
 
 class Index:
@@ -57,4 +58,22 @@ class Index:
         scaled = keyword / best if best > 0 else keyword
         score = keyword_weight * scaled + (1 - keyword_weight) * cosine
         order = [i for i in np.argsort(-score, kind="stable") if rows or self.chunks[i].kind != "row"][:k]
-        return [Hit(self.chunks[i], float(score[i]), float(keyword[i]), float(cosine[i])) for i in order]
+        return [
+            Hit(
+                self.chunks[i],
+                float(score[i]),
+                float(keyword[i]),
+                float(cosine[i]),
+                frozenset(query & self._terms[i].keys()),
+            )
+            for i in order
+        ]
+
+
+def drop_weaker_rows(hits: list[Hit]) -> list[Hit]:
+    """A row that contains only some of the words that another row contains is about someone else.
+
+    "Defne Kurgu" finds the row of Defne Kurgu, but also every other Defne and every other Kurgu.
+    """
+    rows = [h for h in hits if h.chunk.kind == "row"]
+    return [h for h in hits if h.chunk.kind != "row" or not any(h.terms < other.terms for other in rows)]

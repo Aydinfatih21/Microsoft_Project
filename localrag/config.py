@@ -12,7 +12,8 @@ def _env(name: str, default: str):
 
 @dataclass
 class Settings:
-    # Foundry Local picks its own port. `foundry service status` prints it.
+    # Foundry Local picks its own port. `foundry server status` prints it
+    # (`foundry service status` before CLI version 0.10).
     base_url: str = _env("LLM_BASE_URL", "http://127.0.0.1:51592/v1")
     embed_model: str = _env("EMBED_MODEL", "qwen3-embedding-0.6b")
     chat_model: str = _env("CHAT_MODEL", "qwen2.5-1.5b")

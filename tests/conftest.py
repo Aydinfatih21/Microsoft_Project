@@ -32,8 +32,8 @@ class FakeModel:
                 progress((i + 1) / len(texts))
         return vectors
 
-    def chat(self, prompt):
-        self.prompts.append(prompt)
+    def chat(self, messages):
+        self.prompts.append("\n".join(m["content"] for m in messages))
         return self.reply
 
 

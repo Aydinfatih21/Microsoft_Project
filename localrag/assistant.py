@@ -37,6 +37,11 @@ Soru: {question}
 Cevap:"""
 
 
+def messages(question: str, hits: list[Hit]) -> list[dict[str, str]]:
+    context = "\n\n---\n\n".join(f"[Kaynak: {h.chunk.source}]\n{h.chunk.content}" for h in hits)
+    return [{"role": "user", "content": PROMPT.format(marker=NOT_FOUND, context=context, question=question)}]
+
+
 @dataclass
 class Answer:
     text: str
@@ -45,7 +50,7 @@ class Answer:
 
 
 class Assistant:
-    """`model` needs embed(texts, progress), chat(prompt) and settings.embed_model."""
+    """`model` needs embed(texts, progress), chat(messages) and settings.embed_model."""
 
     def __init__(self, store: Store, model):
         self.store, self.model = store, model
@@ -95,8 +100,7 @@ class Assistant:
         if all(h.keyword == 0 and h.cosine < MIN_COSINE for h in hits):
             return Answer(nothing, "none", hits)
 
-        context = "\n\n---\n\n".join(f"[Kaynak: {h.chunk.source}]\n{h.chunk.content}" for h in hits)
-        reply = self.model.chat(PROMPT.format(marker=NOT_FOUND, context=context, question=question))
+        reply = self.model.chat(messages(question, hits))
         if not reply or NOT_FOUND in reply:
             return Answer(nothing, "none", hits)
         if is_looping(reply):

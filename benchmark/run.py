@@ -1,7 +1,8 @@
 """Compare the first version of this project with the current one on synthetic documents.
 
-    python -m benchmark.run                                   # keyword search only, no model needed
-    python -m benchmark.run --models qwen2.5:1.5b gemma3:4b   # whole pipeline, needs a model server
+    python -m benchmark.run                                            # word search only, no model needed
+    python -m benchmark.run --models qwen2.5:1.5b --output part.json   # everything, needs a model server
+    python -m benchmark.run --merge part1.json part2.json              # writes results_models.json
 
 The server address and the embedding model come from LLM_BASE_URL and EMBED_MODEL.
 """
@@ -17,13 +18,14 @@ from pathlib import Path
 
 import numpy as np
 
-from examples.make_example import records
+from examples.make_example import records, text_pdf
 from localrag.assistant import Assistant
 from localrag.config import Settings
 from localrag.documents import load
 from localrag.llm import LocalModel
 from localrag.retrieval import Index
 from localrag.store import Store
+from localrag.text import chunk_text
 
 from . import first_version
 from .questions import Question, judge, questions
@@ -31,6 +33,7 @@ from .questions import Question, judge, questions
 HERE = Path(__file__).resolve().parent
 FILES = sorted((HERE.parent / "examples").glob("ornek_*"))
 SEARCHABLE = ("name", "typed", "date", "text")
+FIRST_CHAT_MODEL = "qwen2.5:1.5b"  # the first version was built with this one
 K = 3
 
 
@@ -89,11 +92,32 @@ def cosines(vectors: np.ndarray, vector: np.ndarray) -> np.ndarray:
     return vectors @ vector / (np.linalg.norm(vectors, axis=1) * np.linalg.norm(vector))
 
 
+def extraction() -> dict[str, dict[str, int]]:
+    """Two faults of the first version that do not depend on any model."""
+    paragraphs = [p for path in FILES if path.suffix == ".txt" for p in path.read_text(encoding="utf-8").split("\n\n")]
+    pdf = text_pdf(paragraphs)
+    # The first version joined a long table into one text and split it without overlap.
+    rows = records(60)
+    table = "\n".join(f"{i}. " + ", ".join(f"{k}: {v}" for k, v in row.items()) for i, row in enumerate(rows, 1))
+    return {
+        "records_in_a_pdf_without_tables": {
+            "first_version": sum(c.startswith("Kayıt —") for c in first_version.pdf_chunks(pdf)),
+            "current": sum(c.kind == "row" for c in load("text.pdf", pdf)),
+        },
+        "characters_after_splitting_60_rows": {
+            "input": len(table),
+            "first_version": sum(map(len, first_version.chunk_text(table, 1500, 0))),
+            "current": sum(map(len, chunk_text(table, 1500, 0))),
+        },
+    }
+
+
 def keyword_report() -> dict:
     old, _ = first_version_chunks()
     new = [c for path in FILES for c in load(path.name, path.read_bytes())]
     index = Index(new)
     return {
+        "extraction": extraction(),
         "chunks": {"first_version": len(old), "current": len(new)},
         "retrieval_keywords_only": {
             "first_version": retrieval(lambda q: [old[i] for i in first_version.search(q.text, old, [0] * len(old))]),
@@ -103,7 +127,6 @@ def keyword_report() -> dict:
 
 
 def model_report(chat_models: list[str], note: str) -> dict:
-    """The first version runs with the first chat model only, the current one with all of them."""
     settings = Settings()
     model = LocalModel(settings)
     old, sources = first_version_chunks()
@@ -146,7 +169,7 @@ def model_report(chat_models: list[str], note: str) -> dict:
             return answer.text, answer.how == "none"
 
         for version, ask in (("first_version", ask_first), ("current", ask_current)):
-            if version == "first_version" and name != chat_models[0]:
+            if version == "first_version" and name != FIRST_CHAT_MODEL:
                 continue
             start = time.time()
             summary, replies = answers(ask)
@@ -158,14 +181,32 @@ def model_report(chat_models: list[str], note: str) -> dict:
     return report
 
 
+def merge(paths: list[str]) -> dict:
+    """Join reports that were measured with different chat models."""
+    parts = [json.loads(Path(p).read_text(encoding="utf-8")) for p in sorted(paths)]
+    report = parts[0]
+    for part in parts[1:]:
+        if part["retrieval"] != report["retrieval"]:
+            raise ValueError("the reports do not belong to the same version")
+        report["answers"] |= part["answers"]
+        report["replies"] |= part["replies"]
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--models", nargs="+", metavar="CHAT_MODEL", help="also ask these chat models every question")
+    parser.add_argument("--models", nargs="+", metavar="CHAT_MODEL", help="ask these chat models every question")
     parser.add_argument("--note", default="", help="describe the server and the computer, stored with the results")
+    parser.add_argument("--merge", nargs="+", metavar="FILE")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = model_report(args.models, args.note) if args.models else keyword_report()
-    path = HERE / ("results_models.json" if args.models else "results_keywords.json")
-    path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.merge:
+        report, path = merge(args.merge), HERE / "results_models.json"
+    elif args.models:
+        report, path = model_report(args.models, args.note), HERE / "results_models.json"
+    else:
+        report, path = keyword_report(), HERE / "results_keywords.json"
+    (args.output or path).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "replies"}, indent=1, ensure_ascii=False))
 
 

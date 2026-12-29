@@ -6,7 +6,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate, Paragraph, SimpleDocTemplate, Table, TableStyle
 
-from examples.make_example import COLUMNS, make_pdf, records
+from examples.make_example import COLUMNS, make_pdf, records, register_fonts
 from localrag.documents import DocumentError, load, split_header
 
 EXAMPLES = Path(__file__).parents[1] / "examples"
@@ -35,7 +35,7 @@ def test_text_outside_the_table_is_kept_once():
 
 
 def test_table_with_grid_lines_and_a_wrapped_header(tmp_path):
-    make_pdf(tmp_path / "font.pdf", records(2))  # registers the font
+    register_fonts()
     data = [["Ad", "Son\nGeliş", "Not"], ["Lale", "01.06.2026", "ilk\nmuayene"], ["Umut", "02.06.2026", "kontrol"]]
     grid = TableStyle([("FONT", (0, 0), (-1, -1), "DejaVu", 9), ("GRID", (0, 0), (-1, -1), 0.5, colors.black)])
     SimpleDocTemplate(str(tmp_path / "t.pdf")).build([Table(data, style=grid)])
@@ -47,7 +47,7 @@ def test_table_with_grid_lines_and_a_wrapped_header(tmp_path):
 
 @pytest.mark.parametrize("columns", [1, 2, 3, 4])
 def test_running_text_is_not_mistaken_for_a_table(tmp_path, columns):
-    make_pdf(tmp_path / "font.pdf", records(2))
+    register_fonts()
     width = 17 * cm / columns
     frames = [Frame(2 * cm + i * width, 2 * cm, width - 0.8 * cm, 25 * cm) for i in range(columns)]
     document = BaseDocTemplate(str(tmp_path / "t.pdf"))
@@ -71,3 +71,16 @@ def test_damaged_file_gives_a_readable_error():
 
 def test_example_columns_are_the_documented_ones():
     assert list(records(1)[0]) == COLUMNS
+
+
+@pytest.mark.parametrize("valign", ["TOP", "MIDDLE", "BOTTOM"])
+@pytest.mark.parametrize("rules", [[], [("LINEBELOW", (0, 0), (-1, -1), 0.4, colors.grey)]])
+def test_wrapped_cells_stay_in_their_row(tmp_path, valign, rules):
+    register_fonts()
+    data = [["No", "Ad", "Şikayet"], ["1", "Lale", "Şiddetli baş\nağrısı ve\nbaş dönmesi"], ["2", "Umut", "Öksürük"],
+            ["3", "Ege", "Sırt ve bel\nağrısı"], ["4", "Nehir", "Halsizlik"]]  # fmt: skip
+    style = TableStyle([("FONT", (0, 0), (-1, -1), "DejaVu", 9), ("VALIGN", (0, 0), (-1, -1), valign), *rules])
+    SimpleDocTemplate(str(tmp_path / "t.pdf")).build([Table(data, style=style)])
+    assert [list(r.values()) for r in rows_of(tmp_path / "t.pdf")] == [
+        [cell.replace("\n", " ") for cell in row] for row in data[1:]
+    ]

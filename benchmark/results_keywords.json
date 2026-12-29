@@ -1,4 +1,15 @@
 {
+ "extraction": {
+  "records_in_a_pdf_without_tables": {
+   "first_version": 51,
+   "current": 0
+  },
+  "characters_after_splitting_60_rows": {
+   "input": 7999,
+   "first_version": 236325,
+   "current": 7994
+  }
+ },
  "chunks": {
   "first_version": 129,
   "current": 56

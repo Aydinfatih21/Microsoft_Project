@@ -44,7 +44,7 @@ def test_embeddings_and_chat(server):
     shares = []
     assert model.embed(["a", "bcd"], shares.append)[:, 0].tolist() == [1, 3]
     assert shares == [0.5, 1.0]
-    assert model.chat("merhaba") == "c: merhaba"
+    assert model.chat([{"role": "user", "content": "merhaba"}]) == "c: merhaba"
 
 
 def test_missing_server_gives_a_readable_error():

@@ -20,8 +20,9 @@ class LocalModel:
 
     def _error(self, error: Exception) -> ModelError:
         return ModelError(
-            f"Yerel model sunucusuna ulaşılamadı ({self.settings.base_url}). Sunucu açık mı, adres doğru mu? "
-            f"Foundry Local için: foundry service status. Ayrıntı: {error}"
+            f"Yerel model sunucusuna ulaşılamadı ({self.settings.base_url}). Sunucu açık mı, adres doğru mu? Foundry "
+            "Local'in adresini 'foundry server status' (eski sürümde 'foundry service status') yazdırır. "
+            f"Ayrıntı: {error}"
         )
 
     def embed(self, texts: Sequence[str], progress: Callable[[float], None] | None = None) -> np.ndarray:
@@ -36,11 +37,11 @@ class LocalModel:
                 progress(i / len(texts))
         return np.asarray(vectors, dtype=np.float32)
 
-    def chat(self, prompt: str) -> str:
+    def chat(self, messages: list[dict[str, str]]) -> str:
         try:
             reply = self._client.chat.completions.create(
                 model=self.settings.chat_model,
-                messages=[{"role": "user", "content": prompt}],
+                messages=messages,
                 temperature=0.0,
                 max_tokens=300,
             )

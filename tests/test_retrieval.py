@@ -3,7 +3,7 @@ import pytest
 
 from examples.make_example import records
 from localrag.documents import Chunk, row_chunk
-from localrag.retrieval import Index
+from localrag.retrieval import Index, drop_weaker_rows
 
 ROWS = records()
 
@@ -33,3 +33,15 @@ def test_embeddings_decide_if_no_word_matches():
 
 def test_empty_index_finds_nothing():
     assert Index([]).search("soru") == []
+
+
+def test_rows_of_other_people_with_the_same_name_are_dropped(index):
+    one, two = ROWS[0], next(r for r in ROWS[1:] if r["Ad"] == ROWS[0]["Ad"])
+
+    def found(question, k=5):
+        return [h.chunk.fields for h in drop_weaker_rows(index.search(question, k=k))]
+
+    assert found(f"{one['Ad']} {one['Soyad']} ne zaman gelecek?") == [one]
+    assert one in found(f"{one['Ad']} ne zaman gelecek?") and two in found(f"{one['Ad']} ne zaman gelecek?")
+    both = found(f"{ROWS[4]['Ad']} {ROWS[4]['Soyad']} ile {ROWS[9]['Ad']} {ROWS[9]['Soyad']} ne zaman gelecek?")
+    assert ROWS[4] in both and ROWS[9] in both

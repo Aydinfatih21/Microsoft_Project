@@ -1,0 +1,64 @@
+# Compares prompts on documents that the benchmark does not use. To repeat it, push a branch whose
+# name starts with tuning/. The results are committed to that branch.
+name: tuning
+on:
+  push:
+    branches: ["tuning/**"]
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["qwen2.5:1.5b", "gemma3:1b", "qwen2.5:3b", "gemma3:4b"]
+        prompt: ["original", "short, code word", "short, sentence"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LLM_BASE_URL: http://127.0.0.1:11434/v1
+      EMBED_MODEL: qwen3-embedding:0.6b
+      OLLAMA_CONTEXT_LENGTH: 8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - name: Start Ollama and download the models
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 120 sh -c 'until ollama list > /dev/null 2>&1; do sleep 1; done'
+          for model in $EMBED_MODEL "${{ matrix.model }}"; do ollama pull "$model"; done
+      - run: python -m benchmark.tuning "${{ matrix.model }}" part-${{ strategy.job-index }}.json --prompt "${{ matrix.prompt }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ strategy.job-index }}
+          path: part-*.json
+  collect:
+    needs: measure
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+          merge-multiple: true
+      - run: python -m benchmark.tuning --merge /tmp/parts/*.json
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmark/results_tuning.json
+          git commit -m "Results of run ${{ github.run_id }}"
+          git push

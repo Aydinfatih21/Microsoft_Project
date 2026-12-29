@@ -109,14 +109,33 @@ def _cells(line: list[dict], cuts: list[float]) -> list[str]:
     return cells
 
 
+def _row_groups(cells: list[list[str]], tops: list[float]) -> list[list[int]]:
+    """Which text lines form one table row? A line without a first cell is part of a wrapped
+    cell. It is joined to the closest line, which can also be the one below if cells are
+    centred vertically, until every group has a first cell."""
+    groups = [[i] for i in range(len(cells))]
+
+    def complete(group: list[int]) -> bool:
+        return any(cells[i][0] for i in group)
+
+    while True:
+        gaps = [
+            (tops[b[0]] - tops[a[-1]], k)
+            for k, (a, b) in enumerate(zip(groups, groups[1:]))
+            if not (complete(a) and complete(b))
+        ]
+        if not gaps:
+            return groups
+        k = min(gaps)[1]
+        groups[k : k + 2] = [groups[k] + groups[k + 1]]
+
+
 def _table(block: list[list[dict]], cuts: list[float]) -> Table:
-    rows: list[list[str]] = []
-    for line in block:
-        cells = _cells(line, cuts)
-        if rows and not cells[0]:  # an empty first cell: the texts of the row above continue
-            rows[-1] = [f"{a} {b}".strip() for a, b in zip(rows[-1], cells)]
-        else:
-            rows.append(cells)
+    cells = [_cells(line, cuts) for line in block]
+    rows = [
+        [" ".join(filter(None, column)) for column in zip(*(cells[i] for i in group))]
+        for group in _row_groups(cells, [line[0]["top"] for line in block])
+    ]
     words = [w for line in block for w in line]
     bbox = (min(w["x0"] for w in words), min(w["top"] for w in words),
             max(w["x1"] for w in words), max(w["bottom"] for w in words))  # fmt: skip

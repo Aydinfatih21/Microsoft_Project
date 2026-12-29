@@ -139,7 +139,7 @@ def answer(question, chunks, sources, cosines, chat):
     if cosines[best[0]] < 0.20:
         return "Buna dair bir bilgi bulamadım.", True
     context = "\n\n---\n\n".join(f"[Kaynak: {sources[i]}]\n{chunks[i]}" for i in best)
-    reply = chat(PROMPT.format(marker=NOT_FOUND, context=context, question=question))
+    reply = chat([{"role": "user", "content": PROMPT.format(marker=NOT_FOUND, context=context, question=question)}])
     if not reply or NOT_FOUND in reply:
         return "Buna dair bir bilgi bulamadım.", True
     if is_looping(reply):
