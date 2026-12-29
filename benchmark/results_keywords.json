@@ -51,14 +51,14 @@
    "name": {
     "questions": 12,
     "answer_found": 12,
-    "other_people": 2.0,
-    "context_characters": 402
+    "other_people": 0.0,
+    "context_characters": 134
    },
    "typed": {
     "questions": 10,
     "answer_found": 10,
-    "other_people": 2.0,
-    "context_characters": 402
+    "other_people": 0.0,
+    "context_characters": 134
    },
    "date": {
     "questions": 12,
@@ -75,8 +75,8 @@
    "all": {
     "questions": 60,
     "answer_found": 58,
-    "other_people": 0.8,
-    "context_characters": 1349
+    "other_people": 0.1,
+    "context_characters": 1251
    }
   }
  }

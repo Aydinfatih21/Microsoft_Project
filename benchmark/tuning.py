@@ -8,12 +8,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 
-from localrag.assistant import MIN_COSINE, NOT_FOUND, PROMPT
+from localrag.assistant import MIN_COSINE, NOT_FOUND, SYSTEM, passage, with_numeric_date
 from localrag.config import Settings
 from localrag.documents import load
 from localrag.llm import LocalModel
@@ -25,36 +24,41 @@ from .tuning_set import files, questions
 
 RESULTS = Path(__file__).parent / "results_tuning.json"
 SENTENCE = "Belgelerde yok."
-SHORT = (
-    "Sana belgelerden alınmış parçalar ve bir soru verilecek. Soruyu yalnızca bu parçalarda yazan bilgiyle, "
-    "Türkçe ve kısa cevapla. Cevap parçaların hiçbirinde yoksa yalnızca şunu yaz: {marker}"
-)
+ORIGINAL = """Sen bir asistansın. Sadece aşağıdaki Metin parçalarına göre Soruyu Türkçe cevapla.
 
+Metinde AÇIKÇA belirtilen bir bilgiyi kullanarak soruyu cevaplaman yeterlidir, bu "uydurmak"
+sayılmaz — sorunun kelimeleriyle metindeki kelimeler birebir aynı olmasa bile, metinde o soruyu
+açıkça cevaplayan bir bilgi (bir alan/sütun değeri) varsa onu kullan.
+"Uydurma" demek, metinde hiç yer almayan bir bilgiyi (tarih, sayı, isim vb.) icat etmen demektir.
 
-def with_numeric_date(question: str) -> str:
-    """Tables contain 30.11.2026, people write "30 Kasım 2026". Small models do not always see the link."""
-    dates = [d for d in re.findall(r"\d\d\.\d\d\.\d{4}", normalize(question)) if d not in question]
-    return f"{question} ({', '.join(dates)})" if dates else question
+Metin parçaları birden fazla kişiye/kayda ait olabilir. Soru belirli bir isme veya kayda özgüyse,
+SADECE o kişiye/kayda ait metin parçasındaki bilgiyi kullan; başka kayıtlara ait bilgileri
+KESİNLİKLE karıştırma.
+Yorum yapma, sadece cevabı ver.
+
+Eğer metin parçalarının HİÇBİRİNDE soruyla ilgili hiçbir bilgi yoksa, başka HİÇBİR ŞEY yazmadan
+sadece şunu yaz: {marker}
+
+Metin parçaları:
+{context}
+
+Soru: {question}
+
+Cevap:"""
 
 
 def as_line(hit: Hit) -> str:
     return f"[Kaynak: {hit.chunk.source}]\n{hit.chunk.content}"
 
 
-def as_list(hit: Hit) -> str:
-    if not hit.chunk.fields:
-        return as_line(hit)
-    return f"[Kaynak: {hit.chunk.source}, bir kayıt]\n" + "\n".join(f"- {k}: {v}" for k, v in hit.chunk.fields.items())
-
-
 def original(context: str, question: str) -> list[dict[str, str]]:
-    return [{"role": "user", "content": PROMPT.format(marker=NOT_FOUND, context=context, question=question)}]
+    return [{"role": "user", "content": ORIGINAL.format(marker=NOT_FOUND, context=context, question=question)}]
 
 
 def short(marker: str):
     def build(context: str, question: str) -> list[dict[str, str]]:
         return [
-            {"role": "system", "content": SHORT.format(marker=marker)},
+            {"role": "system", "content": SYSTEM.replace(NOT_FOUND, marker)},
             {"role": "user", "content": f"Parçalar:\n\n{context}\n\nSoru: {with_numeric_date(question)}"},
         ]
 
@@ -65,7 +69,7 @@ PROMPTS = {"original": original, "short, code word": short(NOT_FOUND), "short, s
 CONTEXTS = {
     "all rows": (lambda hits: hits, as_line),
     "matching rows": (drop_weaker_rows, as_line),
-    "matching rows as lists": (drop_weaker_rows, as_list),
+    "matching rows as lists": (drop_weaker_rows, passage),
 }
 
 

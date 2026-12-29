@@ -2,6 +2,7 @@ import json
 
 from benchmark import run
 from benchmark.questions import genitive, judge, questions
+from benchmark.table import tables
 
 
 def test_committed_keyword_results_are_current():
@@ -26,3 +27,10 @@ def test_judging():
     right = q.passage
     other = next(p.passage for p in questions() if p.group == "typed" and p.passage != right)
     assert judge(q, right, False) == "correct" and judge(q, f"{right}, {other}", False) == "wrong"
+
+
+def test_readme_shows_the_stored_results():
+    results = json.loads((run.HERE / "results_models.json").read_text(encoding="utf-8"))
+    readme = (run.HERE.parent / "README.md").read_text(encoding="utf-8")
+    for line in tables(results):
+        assert line in readme

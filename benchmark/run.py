@@ -23,7 +23,7 @@ from localrag.assistant import Assistant
 from localrag.config import Settings
 from localrag.documents import load
 from localrag.llm import LocalModel
-from localrag.retrieval import Index
+from localrag.retrieval import Index, drop_weaker_rows
 from localrag.store import Store
 from localrag.text import chunk_text
 
@@ -121,7 +121,7 @@ def keyword_report() -> dict:
         "chunks": {"first_version": len(old), "current": len(new)},
         "retrieval_keywords_only": {
             "first_version": retrieval(lambda q: [old[i] for i in first_version.search(q.text, old, [0] * len(old))]),
-            "current": retrieval(lambda q: [h.chunk.content for h in index.search(q.text, k=K)]),
+            "current": retrieval(lambda q: [h.chunk.content for h in drop_weaker_rows(index.search(q.text, k=K))]),
         },
     }
 
@@ -140,7 +140,9 @@ def model_report(chat_models: list[str], note: str) -> dict:
     asked = {q.text: v for q, v in zip(questions(), model.embed([q.text for q in questions()]))}
 
     def search(weight: float):
-        return lambda q: [h.chunk.content for h in index.search(q.text, asked[q.text], K, weight)]
+        return lambda q: [
+            h.chunk.content for h in drop_weaker_rows(index.search(q.text, asked[q.text], K, weight))
+        ]
 
     report = {
         "environment": note,

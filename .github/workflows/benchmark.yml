@@ -37,10 +37,21 @@ jobs:
       - run: >
           python -m benchmark.run --models "${{ matrix.model }}" --output part-${{ strategy.job-index }}.json
           --note "$(ollama --version), GitHub runner with $(nproc) CPU cores"
-      - uses: actions/upload-artifact@v4
+      - name: Screenshot for the README
+        if: matrix.model == 'gemma3:4b'
+        env:
+          CHAT_MODEL: gemma3:4b
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          python docs/screenshot.py screenshot.png
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: part-${{ strategy.job-index }}
-          path: part-*.json
+          path: |
+            part-*.json
+            screenshot.png
   collect:
     needs: measure
     if: ${{ !cancelled() }}
@@ -56,10 +67,11 @@ jobs:
           path: /tmp/parts
           merge-multiple: true
       - run: python -m benchmark.run --merge /tmp/parts/*.json
+      - run: cp /tmp/parts/screenshot.png docs/ || true
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add benchmark/results_models.json
+          git add benchmark/results_models.json docs
           git commit -m "Results of run ${{ github.run_id }}"
           git push

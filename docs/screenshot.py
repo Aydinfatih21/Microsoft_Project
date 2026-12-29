@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,6 +20,7 @@ QUESTIONS = [
     "Yatan hastayı saat kaçta ziyaret edebilirim?",
     "işıl kurgunun randevusu ne zaman",
 ]
+FINISHED = re.compile("Tablo satırları sayıldı|dil modeli yazdı|bulamadım")
 PORT = 8599
 
 
@@ -42,8 +44,9 @@ def main(target: str) -> None:
             for i, question in enumerate(QUESTIONS, 1):
                 box.fill(question)
                 box.press("Enter")
-                # The caption under the reply appears when the reply is complete.
-                expect(page.get_by_text("dil modeli")).to_have_count(i, timeout=300_000)
+                messages = page.get_by_test_id("stChatMessage")
+                expect(messages).to_have_count(2 * i, timeout=60_000)
+                expect(messages.last).to_contain_text(FINISHED, timeout=300_000)
             page.wait_for_timeout(1500)
             page.screenshot(path=target)
             browser.close()

@@ -1,45 +1,47 @@
 """Ingest documents and answer questions about them."""
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from .counting import count, is_count_question
 from .documents import Chunk, load
-from .retrieval import Hit, Index
+from .retrieval import Hit, Index, drop_weaker_rows
 from .store import Store
-from .text import is_looping
+from .text import is_looping, normalize
 
 NOT_FOUND = "YETERLI_BILGI_YOK"
 MIN_COSINE = 0.20
 NOTHING = "Belgelerde buna dair bir bilgi bulamadım."
 
-PROMPT = """Sen bir asistansın. Sadece aşağıdaki Metin parçalarına göre Soruyu Türkçe cevapla.
+SYSTEM = (
+    "Sana belgelerden alınmış parçalar ve bir soru verilecek. Soruyu yalnızca bu parçalarda yazan bilgiyle, "
+    f"Türkçe ve kısa cevapla. Cevap parçaların hiçbirinde yoksa yalnızca şunu yaz: {NOT_FOUND}"
+)
 
-Metinde AÇIKÇA belirtilen bir bilgiyi kullanarak soruyu cevaplaman yeterlidir, bu "uydurmak"
-sayılmaz — sorunun kelimeleriyle metindeki kelimeler birebir aynı olmasa bile, metinde o soruyu
-açıkça cevaplayan bir bilgi (bir alan/sütun değeri) varsa onu kullan.
-"Uydurma" demek, metinde hiç yer almayan bir bilgiyi (tarih, sayı, isim vb.) icat etmen demektir.
 
-Metin parçaları birden fazla kişiye/kayda ait olabilir. Soru belirli bir isme veya kayda özgüyse,
-SADECE o kişiye/kayda ait metin parçasındaki bilgiyi kullan; başka kayıtlara ait bilgileri
-KESİNLİKLE karıştırma.
-Yorum yapma, sadece cevabı ver.
+def passage(hit: Hit) -> str:
+    """A table row is shown as a list: small models read "column: value" lines better than one long line."""
+    chunk = hit.chunk
+    if not chunk.fields:
+        return f"[Kaynak: {chunk.source}]\n{chunk.content}"
+    return f"[Kaynak: {chunk.source}, bir kayıt]\n" + "\n".join(f"- {k}: {v}" for k, v in chunk.fields.items())
 
-Eğer metin parçalarının HİÇBİRİNDE soruyla ilgili hiçbir bilgi yoksa, başka HİÇBİR ŞEY yazmadan
-sadece şunu yaz: {marker}
 
-Metin parçaları:
-{context}
-
-Soru: {question}
-
-Cevap:"""
+def with_numeric_date(question: str) -> str:
+    """Tables contain 30.11.2026, people write "30 Kasım 2026". Small models do not always see the link."""
+    dates = [d for d in re.findall(r"\d\d\.\d\d\.\d{4}", normalize(question)) if d not in question]
+    return f"{question} ({', '.join(dates)})" if dates else question
 
 
 def messages(question: str, hits: list[Hit]) -> list[dict[str, str]]:
-    context = "\n\n---\n\n".join(f"[Kaynak: {h.chunk.source}]\n{h.chunk.content}" for h in hits)
-    return [{"role": "user", "content": PROMPT.format(marker=NOT_FOUND, context=context, question=question)}]
+    """This wording was chosen on separate documents, see benchmark/tuning.py."""
+    context = "\n\n---\n\n".join(map(passage, hits))
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": f"Parçalar:\n\n{context}\n\nSoru: {with_numeric_date(question)}"},
+    ]
 
 
 @dataclass
@@ -100,6 +102,7 @@ class Assistant:
         if all(h.keyword == 0 and h.cosine < MIN_COSINE for h in hits):
             return Answer(nothing, "none", hits)
 
+        hits = drop_weaker_rows(hits)
         reply = self.model.chat(messages(question, hits))
         if not reply or NOT_FOUND in reply:
             return Answer(nothing, "none", hits)

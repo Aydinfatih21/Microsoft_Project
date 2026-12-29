@@ -18,13 +18,22 @@ def loaded(assistant):
     return assistant
 
 
-def test_the_model_only_sees_the_best_chunks(loaded, model):
+def test_the_model_only_sees_the_person_in_question(loaded, model):
     row = records()[0]
     answer = loaded.ask(f"{row['Ad']} {row['Soyad']} hangi şikayetle geldi?")
     assert answer.how == "model" and answer.text == "cevap"
-    assert answer.hits[0].chunk.fields == row
-    prompt = model.prompts[-1]
-    assert prompt.count("[Kaynak:") == 3 and "ornek_randevu_listesi.pdf" in prompt
+    assert [h.chunk.fields for h in answer.hits] == [row]
+    assert model.prompts[-1].count("[Kaynak:") == 1 and f"- Şikayet: {row['Şikayet']}" in model.prompts[-1]
+
+
+def test_at_most_three_passages_reach_the_model(loaded, model):
+    loaded.ask("Otopark ücreti ne kadar?")
+    assert model.prompts[-1].count("[Kaynak:") <= 3 and "ornek_klinik_kurallari.txt" in model.prompts[-1]
+
+
+def test_dates_in_words_are_repeated_in_digits(loaded, model):
+    loaded.ask("30 Kasım 2026 günü kimin randevusu var?")
+    assert "30 Kasım 2026 günü kimin randevusu var? (30.11.2026)" in model.prompts[-1]
 
 
 def test_counting_never_reaches_the_model(loaded, model):

@@ -14,7 +14,7 @@ from localrag.store import Store
 EXAMPLES = sorted((Path(__file__).parent / "examples").glob("ornek_*"))
 ORIGIN = {
     "computed": "🧮 Tablo satırları sayıldı, dil modeli kullanılmadı.",
-    "model": "💬 Aşağıdaki parçalara göre yerel dil modeli yazdı.",
+    "model": "💬 Aşağıdaki kayıt ve metinlere göre yerel dil modeli yazdı.",
 }
 
 
@@ -32,14 +32,14 @@ def show(answer: Answer) -> None:
     st.write(answer.text)
     if answer.how in ORIGIN:
         st.caption(ORIGIN[answer.how])
-    if answer.hits:
-        with st.expander(f"Bakılan parçalar ({len(answer.hits)})"):
-            for hit in answer.hits:
+    # Records are short, so they are always visible: the reader can check the reply at a glance.
+    if records := [hit.chunk.fields for hit in answer.hits if hit.chunk.fields]:
+        st.dataframe(records, hide_index=True)
+    if passages := [hit for hit in answer.hits if not hit.chunk.fields]:
+        with st.expander(f"Bakılan metin parçaları ({len(passages)})"):
+            for hit in passages:
                 st.caption(f"{hit.chunk.source} · kelime {hit.keyword:.1f} · anlam {hit.cosine:.2f}")
-                if hit.chunk.fields:
-                    st.dataframe([hit.chunk.fields], hide_index=True)
-                else:
-                    st.write(hit.chunk.content)
+                st.write(hit.chunk.content)
 
 
 def add_files(assistant: Assistant, files: list[tuple[str, bytes]]) -> None:
