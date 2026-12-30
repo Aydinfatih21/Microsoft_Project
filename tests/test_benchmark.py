@@ -30,7 +30,7 @@ def test_judging():
 
 
 def test_readme_shows_the_stored_results():
-    results = json.loads((run.HERE / "results_models.json").read_text(encoding="utf-8"))
+    results = [json.loads((run.HERE / f"results_{n}.json").read_text(encoding="utf-8")) for n in ("models", "tuning")]
     readme = (run.HERE.parent / "README.md").read_text(encoding="utf-8")
-    for line in tables(results):
+    for line in tables(*results):
         assert line in readme

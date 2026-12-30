@@ -1,0 +1,2682 @@
+{
+ "environment": "ollama version is 0.40.26, GitHub runner with 4 CPU cores",
+ "embedding_model": "qwen3-embedding:0.6b",
+ "chunks": {
+  "first_version": 129,
+  "current": 56
+ },
+ "retrieval": {
+  "first_version": {
+   "name": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 41.8,
+    "context_characters": 5736
+   },
+   "typed": {
+    "questions": 10,
+    "answer_found": 10,
+    "other_people": 25.1,
+    "context_characters": 3577
+   },
+   "date": {
+    "questions": 12,
+    "answer_found": 8,
+    "other_people": 29.3,
+    "context_characters": 2345
+   },
+   "text": {
+    "questions": 26,
+    "answer_found": 25,
+    "other_people": 3.6,
+    "context_characters": 2074
+   },
+   "all": {
+    "questions": 60,
+    "answer_found": 55,
+    "other_people": 20.0,
+    "context_characters": 3111
+   }
+  },
+  "current, embeddings only": {
+   "name": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 0.0,
+    "context_characters": 134
+   },
+   "typed": {
+    "questions": 10,
+    "answer_found": 10,
+    "other_people": 0.0,
+    "context_characters": 265
+   },
+   "date": {
+    "questions": 12,
+    "answer_found": 1,
+    "other_people": 2.8,
+    "context_characters": 376
+   },
+   "text": {
+    "questions": 26,
+    "answer_found": 17,
+    "other_people": 1.3,
+    "context_characters": 1242
+   },
+   "all": {
+    "questions": 60,
+    "answer_found": 40,
+    "other_people": 1.1,
+    "context_characters": 684
+   }
+  },
+  "current, keywords only": {
+   "name": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 0.0,
+    "context_characters": 134
+   },
+   "typed": {
+    "questions": 10,
+    "answer_found": 10,
+    "other_people": 0.0,
+    "context_characters": 134
+   },
+   "date": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 0.0,
+    "context_characters": 1594
+   },
+   "text": {
+    "questions": 26,
+    "answer_found": 24,
+    "other_people": 0.2,
+    "context_characters": 2037
+   },
+   "all": {
+    "questions": 60,
+    "answer_found": 58,
+    "other_people": 0.1,
+    "context_characters": 1251
+   }
+  },
+  "current": {
+   "name": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 0.0,
+    "context_characters": 134
+   },
+   "typed": {
+    "questions": 10,
+    "answer_found": 10,
+    "other_people": 0.0,
+    "context_characters": 134
+   },
+   "date": {
+    "questions": 12,
+    "answer_found": 12,
+    "other_people": 0.0,
+    "context_characters": 880
+   },
+   "text": {
+    "questions": 26,
+    "answer_found": 26,
+    "other_people": 0.4,
+    "context_characters": 1802
+   },
+   "all": {
+    "questions": 60,
+    "answer_found": 60,
+    "other_people": 0.2,
+    "context_characters": 1006
+   }
+  }
+ },
+ "answers": {
+  "first_version, qwen2.5:1.5b": {
+   "seconds_per_question": 12.7,
+   "name": {
+    "correct": 7,
+    "declined": 0,
+    "wrong": 5
+   },
+   "typed": {
+    "correct": 5,
+    "declined": 1,
+    "wrong": 4
+   },
+   "date": {
+    "correct": 1,
+    "declined": 0,
+    "wrong": 11
+   },
+   "text": {
+    "correct": 17,
+    "declined": 5,
+    "wrong": 4
+   },
+   "count": {
+    "correct": 0,
+    "declined": 8,
+    "wrong": 0
+   },
+   "unanswerable": {
+    "correct": 5,
+    "declined": 0,
+    "wrong": 5
+   },
+   "all": {
+    "correct": 35,
+    "declined": 14,
+    "wrong": 29
+   }
+  },
+  "current, qwen2.5:1.5b": {
+   "seconds_per_question": 3.1,
+   "name": {
+    "correct": 9,
+    "declined": 2,
+    "wrong": 1
+   },
+   "typed": {
+    "correct": 6,
+    "declined": 4,
+    "wrong": 0
+   },
+   "date": {
+    "correct": 0,
+    "declined": 12,
+    "wrong": 0
+   },
+   "text": {
+    "correct": 8,
+    "declined": 12,
+    "wrong": 6
+   },
+   "count": {
+    "correct": 7,
+    "declined": 1,
+    "wrong": 0
+   },
+   "unanswerable": {
+    "correct": 9,
+    "declined": 0,
+    "wrong": 1
+   },
+   "all": {
+    "correct": 39,
+    "declined": 31,
+    "wrong": 8
+   }
+  },
+  "current, gemma3:1b": {
+   "seconds_per_question": 3.3,
+   "name": {
+    "correct": 8,
+    "declined": 4,
+    "wrong": 0
+   },
+   "typed": {
+    "correct": 10,
+    "declined": 0,
+    "wrong": 0
+   },
+   "date": {
+    "correct": 0,
+    "declined": 9,
+    "wrong": 3
+   },
+   "text": {
+    "correct": 12,
+    "declined": 11,
+    "wrong": 3
+   },
+   "count": {
+    "correct": 7,
+    "declined": 1,
+    "wrong": 0
+   },
+   "unanswerable": {
+    "correct": 6,
+    "declined": 0,
+    "wrong": 4
+   },
+   "all": {
+    "correct": 43,
+    "declined": 25,
+    "wrong": 10
+   }
+  },
+  "current, qwen2.5:3b": {
+   "seconds_per_question": 4.9,
+   "name": {
+    "correct": 10,
+    "declined": 2,
+    "wrong": 0
+   },
+   "typed": {
+    "correct": 9,
+    "declined": 1,
+    "wrong": 0
+   },
+   "date": {
+    "correct": 12,
+    "declined": 0,
+    "wrong": 0
+   },
+   "text": {
+    "correct": 14,
+    "declined": 12,
+    "wrong": 0
+   },
+   "count": {
+    "correct": 7,
+    "declined": 1,
+    "wrong": 0
+   },
+   "unanswerable": {
+    "correct": 9,
+    "declined": 0,
+    "wrong": 1
+   },
+   "all": {
+    "correct": 61,
+    "declined": 16,
+    "wrong": 1
+   }
+  },
+  "current, gemma3:4b": {
+   "seconds_per_question": 6.2,
+   "name": {
+    "correct": 12,
+    "declined": 0,
+    "wrong": 0
+   },
+   "typed": {
+    "correct": 10,
+    "declined": 0,
+    "wrong": 0
+   },
+   "date": {
+    "correct": 12,
+    "declined": 0,
+    "wrong": 0
+   },
+   "text": {
+    "correct": 23,
+    "declined": 2,
+    "wrong": 1
+   },
+   "count": {
+    "correct": 7,
+    "declined": 1,
+    "wrong": 0
+   },
+   "unanswerable": {
+    "correct": 8,
+    "declined": 0,
+    "wrong": 2
+   },
+   "all": {
+    "correct": 72,
+    "declined": 3,
+    "wrong": 3
+   }
+  }
+ },
+ "replies": {
+  "first_version, qwen2.5:1.5b": [
+   {
+    "group": "name",
+    "question": "Defne Örnekoğlu'nun şikayeti nedir?",
+    "reply": "Defne Örnekoğlu'nun şikayetleri \"Mide bulantısı\" ve \"Boğaz ağrısı\"dır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Kurgu'nun sonraki randevusu ne zaman?",
+    "reply": "Sonraki Randevu: 13.02.2027",
+    "verdict": "wrong"
+   },
+   {
+    "group": "name",
+    "question": "Lale Temsili'nin ödeme durumu nedir?",
+    "reply": "Ödendi",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Derya Mecaz'ın şikayeti nedir?",
+    "reply": "Uydurma",
+    "verdict": "wrong"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Denemeci'nin sonraki randevusu ne zaman?",
+    "reply": "Sonraki Randevu: 26.09.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Hayali'nin ödeme durumu nedir?",
+    "reply": "Ödeme: Bekliyor",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Defne Şablon'un şikayeti nedir?",
+    "reply": "Cevap: Boğaz ağrısı",
+    "verdict": "wrong"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Senaryo'nun sonraki randevusu ne zaman?",
+    "reply": "Sonraki randevu: 13.10.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Taslak'ın ödeme durumu nedir?",
+    "reply": "Ödendi",
+    "verdict": "wrong"
+   },
+   {
+    "group": "name",
+    "question": "Derya Numune'nin şikayeti nedir?",
+    "reply": "Soru: Derya Numune'nin şikayeti nedir?\n\nCevap: Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Prova'nın sonraki randevusu ne zaman?",
+    "reply": "Sonraki randevu: 17.01.2027",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Farazi'nin ödeme durumu nedir?",
+    "reply": "Ödendi",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "kuzey hayalinin sikayeti ne",
+    "reply": "Kuzey Hayali'nin sikayeti Halsizlik'dir.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "typed",
+    "question": "nehir farazinin sikayeti ne",
+    "reply": "Nehir Farazinin Şikayeti: Göz Kuruluğu",
+    "verdict": "wrong"
+   },
+   {
+    "group": "typed",
+    "question": "ozan varsayimin sikayeti ne",
+    "reply": "Soru: **Ozan Varsayım'nın Şikayetini Belirle**\n\nCevap: **Göz kuruluğu, ildi. Gerçek kişilerle Son Geliş: 20.06.2026, ilgisi yoktur. (Synthetic da Sonraki Randevu: 02.11.2026, ta, no re Ödeme: Ödendi**",
+    "verdict": "wrong"
+   },
+   {
+    "group": "typed",
+    "question": "bahar denemecinin sikayeti ne",
+    "reply": "Bahar Denemeci Göz kuruluğu",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ege provanin sikayeti ne",
+    "reply": "Ege Prova'nın sikayeti Halsizlik'dir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ruzgar uydurmazin sikayeti ne",
+    "reply": "Rüzgar Uydurmazin sikayeti: Boğaz ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "yagiz mecazin sikayeti ne",
+    "reply": "Yeterli_Bilgi_Yok",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "derya numunenin sikayeti ne",
+    "reply": "Sikayet: Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "doruk tasvirin sikayeti ne",
+    "reply": "Doruk Tasvirin sikayeti: Göz kuruluğu, ildi. Gerçek kişilerle Son Geliş: 27.06.2026, ilgisi yoktur.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "typed",
+    "question": "ozge temsilinin sikayeti ne",
+    "reply": "Sikayet: Halsizlik",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "19.12.2026 günü kimin randevusu var?",
+    "reply": "Kuzey Hayali Göz kuruluğu",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "3 Ekim 2026 günü kimin randevusu var?",
+    "reply": "3 Ekim 2026 günü randevusu var olan kişi:\n\n10.06.2026 23.09.2026 Ödendi",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "16.01.2027 günü kimin randevusu var?",
+    "reply": "Bekliyor",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "29 Aralık 2026 günü kimin randevusu var?",
+    "reply": "Bir randevu var. Randevu bilgisi: 29 Aralık 2026, 13.00 saatte, 18.00 saatte kapanır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "02.10.2026 günü kimin randevusu var?",
+    "reply": "Kuzey Hayali Göz kuruluğu",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "5 Kasım 2026 günü kimin randevusu var?",
+    "reply": "5 Kasım 2026 günü randevusu var olan kişi:\n\n5. Işıl Kurgu Halsizlik\n\nMetin parçaları birden fazla kişiye/kayda ait olabilir. Soru belirli bir isme veya kayda özgüyse, Sadece o kişiye/kayda ait metin parçasındaki bilgiyi kullan; başka kişilere ait bilgileri KESİNLİKLE karıştırma veya oraya ait olmayan bir bilgiyi cevaba taşıma.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "04.11.2026 günü kimin randevusu var?",
+    "reply": "Bir randevu var olan kişinin kayıtları şöyledir:\n\n1. Rüzgar Uydurmaz Boğaz ağrısı 17.06.2026 04.11.2026 Bekliyor\n2. Rüzgar Uydurmaz Boğaz ağrısı 17.06.2026 04.11.2026 Bekliyor\n\nBu randevular 17.06.2026 tarihinde gerçekleşecek ve 04.11.2026 tarihinde bekleniyor.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "31 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Birinci randevu için kayıtlar:\n1. Defne Örnekoğlu\n2. Ege Prova\n3. Özge Tasvir\n4. Tuna Kurgu\n5. Defne Şablon\n6. Rüzgar Uydurmaz Boğaz ağrısı\n7. Deniz Temsili Uykusuzluk\n8. Lale Temsili Diz ağrısı\n9. Umut Senaryo Göz kuruluğu\n10. Güneş Taslak Kulak çınlaması\n11. Ozan Varsayım Diz ağrısı\n12. Tuna Kurgu Baş ağrısı\n13. Defne Şablon Sırt ağrısı\n14. Rüzgar Uydurmaz Boğaz ağrısı\n15. Deniz Temsili Uykusuzluk\n16. Lale Temsili Diz ağrısı\n17. Umut Senaryo Göz kuruluğu\n18. Güneş Taslak Kulak çınlaması\n19. Ozan Varsayım Diz ağrısı\n20. Tuna Kurgu Baş ağrısı\n21. Defne Şablon Sırt ağrısı\n22. Rüzgar Uydurmaz Boğaz ağrısı",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "18.10.2026 günü kimin randevusu var?",
+    "reply": "Bilgi: 18.10.2026\n\nCevap: Defne Örnekoğlu",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "28 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Bekliyor",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "29.11.2026 günü kimin randevusu var?",
+    "reply": "Bir randevu var olan kişi: Rüzgar Uydurmaz Boğaz ağrısı.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "18 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Bir randevu var: Deniz Tasvir Diz ağrısı.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Randevumu en geç ne zaman iptal edebilirim?",
+    "reply": "EN GEÇ İPTAL EDILENECEK RANDEVU 24 SAAT İÇERİSİNDE İPTAL EDEBİLİR.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Geç iptal edersem ücret öder miyim?",
+    "reply": "Ücret ödeme işlemi telefonla veya internet sayfasından yapılır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Muayeneden kaç dakika önce orada olmalıyım?",
+    "reply": "15",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Kredi kartına taksit yapılıyor mu?",
+    "reply": "Taksit için en fazla 3 taksit uygulanabilir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Tahlil sonuçlarım ne zaman çıkar?",
+    "reply": "Tahlil sonuçları iki iş günü içinde hazır olur.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Sonuçları eşim benim yerime alabilir mi?",
+    "reply": "Eşim benim yerime sonuçları alamaz.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Cumartesi saat kaça kadar açıksınız?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Pazar günü açık mısınız?",
+    "reply": "Açık değil.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "İlk muayeneye gelirken ne getirmeliyim?",
+    "reply": "İlk muayeneye gelirken kimlik belgesi ve eski raporlar getirmelisiniz.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Otopark ücreti ne kadar?",
+    "reply": "Otopark ücreti 40 TL'dir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Reçetem kaç gün geçerli?",
+    "reply": "Reçeteler 4 gün geçerlidir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Faturamı nasıl alırım?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Dosyamın kopyasını nasıl alabilirim?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Yatan hastayı saat kaçta ziyaret edebilirim?",
+    "reply": "13.00'de ziyaret edebilirsiniz.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Şikâyetime ne kadar sürede cevap gelir?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Nemlendiricinin haznesi kaç litre?",
+    "reply": "Nemlendirici'nin haznesi 4 litredir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Suya esans koyabilir miyim?",
+    "reply": "UYDURMA ÖRNEK METİN. Suya esans koyamazsınız. Bunlar hazneyi çatlatır ve garanti kapsamı dışındadır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Gece modunu nasıl açarım?",
+    "reply": "Gece modunu açmak için düğmesine üç saniye basılı tutulduğunda gece modu açılır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Fabrika çıkışı nem ayarı kaç?",
+    "reply": "Fabrika ayarı yüzde 50'dir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Su en yüksek kademede kaç saat gider?",
+    "reply": "En yüksek kademede su yaklaşık 12 saat gider.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kireç nasıl temizlenir?",
+    "reply": "Kireç lekeleri için bir litre suya iki yemek kaşığı sirke ekleyin, 15 dakika bekletin ve bol suyla durulayın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Filtreyi ne sıklıkla değiştirmeliyim?",
+    "reply": "Filtreyi her üç ayda bir değiştirmeliyim.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kötü koku olursa ne yapayım?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Garanti kaç yıl?",
+    "reply": "Garanti süresi satın alma tarihinden iki yıldır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Tamir ne kadar sürer?",
+    "reply": "Tamir süresi en fazla 20 iş günüdür.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Cihazı duvara ne kadar yaklaştırabilirim?",
+    "reply": "50 santimetre",
+    "verdict": "wrong"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hasta var?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Listede toplam kaç kayıt var?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Baş ağrısı olan kaç hasta var?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hastanın şikayeti halsizlik?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Ödeme durumu Bekliyor olan kaç kişi var?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Ödemesini yapmamış kaç hasta var?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Diz ağrısı olan ve ödemesi Ödendi olan kaç hasta var?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Başı ağrıyan kaç hasta var?",
+    "reply": "Toplam 129 kayıt/parça bulunuyor. (Not: bu, hasta sayısı değil kayıt/chunk sayısıdır.)",
+    "verdict": "declined"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinik hangi şehirde?",
+    "reply": "Klinik hangi şehirde? - KlinikrandevuListesi.ç",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Doktorların adları neler?",
+    "reply": "Doktorların adları: Deniz, Doruk, Numune.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "MR çekimi kaç lira?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinikte aşı yapılıyor mu?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Cumartesi günleri hangi doktor çalışıyor?",
+    "reply": "Cumartesi günleri 13.00'te kapanır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200'ün fiyatı ne kadar?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200 kaç kilogram?",
+    "reply": "UYDURMA ÖRNEK METİN. NC-200 adlı bir cihaz yoktur.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Nemlendirici hangi renklerde satılıyor?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Zeynep Gerçekoğlu'nun sonraki randevusu ne zaman?",
+    "reply": "Buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Defne Kurgu'nun şikayeti nedir?",
+    "reply": "Cevap: Defne Kurgu'nun şikayetleri şu şekilde belirtilmektedir:\n\n- Göz kuruluğu, ildi.\n- Gerçek kişilerle son gelişim yoktur.\n\nSikayet: Göz kuruluğu, ildi. Gerçek kişilerle Son Geliş: 17.07.2026, ilgisi yoktur. (Synthetic da Sonraki Randevu: 27.09.2026, ta, no re Ödeme: Ödendi",
+    "verdict": "wrong"
+   }
+  ],
+  "current, qwen2.5:1.5b": [
+   {
+    "group": "name",
+    "question": "Defne Örnekoğlu'nun şikayeti nedir?",
+    "reply": "Mide bulantısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Kurgu'nun sonraki randevusu ne zaman?",
+    "reply": "27.09.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Temsili'nin ödeme durumu nedir?",
+    "reply": "ÖDENDİ",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Derya Mecaz'ın şikayeti nedir?",
+    "reply": "BAŞ DÖNMEYİNGELİ",
+    "verdict": "wrong"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Denemeci'nin sonraki randevusu ne zaman?",
+    "reply": "26.09.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Hayali'nin ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "name",
+    "question": "Defne Şablon'un şikayeti nedir?",
+    "reply": "Şikayet: Sırt ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Senaryo'nun sonraki randevusu ne zaman?",
+    "reply": "13.10.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Taslak'ın ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "name",
+    "question": "Derya Numune'nin şikayeti nedir?",
+    "reply": "Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Prova'nın sonraki randevusu ne zaman?",
+    "reply": "17.01.2027",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Farazi'nin ödeme durumu nedir?",
+    "reply": "ÖDENDİ",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "kuzey hayalinin sikayeti ne",
+    "reply": "Göz kuruluğu",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "nehir farazinin sikayeti ne",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "ozan varsayimin sikayeti ne",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "bahar denemecinin sikayeti ne",
+    "reply": "Göz kuruluğu",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ege provanin sikayeti ne",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "ruzgar uydurmazin sikayeti ne",
+    "reply": "Boğaz ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "yagiz mecazin sikayeti ne",
+    "reply": "Yeterli bilgi yok.",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "derya numunenin sikayeti ne",
+    "reply": "Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "doruk tasvirin sikayeti ne",
+    "reply": "Cilt döküntüsü",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ozge temsilinin sikayeti ne",
+    "reply": "Halsizlik",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "19.12.2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "3 Ekim 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "16.01.2027 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "29 Aralık 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "02.10.2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "5 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "04.11.2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "31 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "18.10.2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "28 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "29.11.2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "18 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Randevumu en geç ne zaman iptal edebilirim?",
+    "reply": "Model kendini tekrar etti, güvenilir bir cevap çıkmadı. Soruyu daha kısa sor.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Geç iptal edersem ücret öder miyim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Muayeneden kaç dakika önce orada olmalıyım?",
+    "reply": "15",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Kredi kartına taksit yapılıyor mu?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Tahlil sonuçlarım ne zaman çıkar?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Sonuçları eşim benim yerime alabilir mi?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Cumartesi saat kaça kadar açıksınız?",
+    "reply": "13.00'ta kapanır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Pazar günü açık mısınız?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "İlk muayeneye gelirken ne getirmeliyim?",
+    "reply": "Kimlik belgesi ve eski raporlar",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Otopark ücreti ne kadar?",
+    "reply": "40 TL",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Reçetem kaç gün geçerli?",
+    "reply": "4 gün",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Faturamı nasıl alırım?",
+    "reply": "Nakit almak için hesapla ve ödeme yapın.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Dosyamın kopyasını nasıl alabilirim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Yatan hastayı saat kaçta ziyaret edebilirim?",
+    "reply": "13.00'dan 15.00 ve 18.30'dan 20.00 arası ziyaret edebilirsiniz.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Şikâyetime ne kadar sürede cevap gelir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Nemlendiricinin haznesi kaç litre?",
+    "reply": "4",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Suya esans koyabilir miyim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Gece modunu nasıl açarım?",
+    "reply": "Gece modunu açmak için, cihazın açma düğmesine bir kez basılı tutulduğunda gece modu açılır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Fabrika çıkışı nem ayarı kaç?",
+    "reply": "50%",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Su en yüksek kademede kaç saat gider?",
+    "reply": "12 saat gider.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kireç nasıl temizlenir?",
+    "reply": "YUMUSAK BEZLE SİLIN.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Filtreyi ne sıklıkla değiştirmeliyim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Kötü koku olursa ne yapayım?",
+    "reply": "Kötü koku olursa hazneyi boşaltın, temizleyin ve bir gün açık bırakın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Garanti kaç yıl?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Tamir ne kadar sürer?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Cihazı duvara ne kadar yaklaştırabilirim?",
+    "reply": "50 santimetre",
+    "verdict": "wrong"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hasta var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Listede toplam kaç kayıt var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Baş ağrısı olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Baş ağrısı\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hastanın şikayeti halsizlik?",
+    "reply": "Şikayet sütununda \"Halsizlik\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödeme durumu Bekliyor olan kaç kişi var?",
+    "reply": "Ödeme sütununda \"Bekliyor\" yazan 17 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödemesini yapmamış kaç hasta var?",
+    "reply": "Ödeme sütununa göre Ödendi: 31, Bekliyor: 17. Toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Diz ağrısı olan ve ödemesi Ödendi olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Diz ağrısı\" ve Ödeme sütununda \"Ödendi\" yazan 3 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Başı ağrıyan kaç hasta var?",
+    "reply": "Bunu kesin sayamadım. Tablodaki bir değeri aynen yazarsan sayabilirim. Sütunlar: Kayıt No, Ad, Soyad, Şikayet, Son Geliş, Sonraki Randevu, Ödeme.",
+    "verdict": "declined"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinik hangi şehirde?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Doktorların adları neler?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "MR çekimi kaç lira?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinikte aşı yapılıyor mu?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Cumartesi günleri hangi doktor çalışıyor?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200'ün fiyatı ne kadar?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200 kaç kilogram?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Nemlendirici hangi renklerde satılıyor?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Zeynep Gerçekoğlu'nun sonraki randevusu ne zaman?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Defne Kurgu'nun şikayeti nedir?",
+    "reply": "Sırt ağrısı",
+    "verdict": "wrong"
+   }
+  ],
+  "current, gemma3:1b": [
+   {
+    "group": "name",
+    "question": "Defne Örnekoğlu'nun şikayeti nedir?",
+    "reply": "Mide bulantısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Kurgu'nun sonraki randevusu ne zaman?",
+    "reply": "27.09.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Temsili'nin ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "name",
+    "question": "Derya Mecaz'ın şikayeti nedir?",
+    "reply": "Baş dönmesi",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Denemeci'nin sonraki randevusu ne zaman?",
+    "reply": "26.09.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Hayali'nin ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "name",
+    "question": "Defne Şablon'un şikayeti nedir?",
+    "reply": "Sırt ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Senaryo'nun sonraki randevusu ne zaman?",
+    "reply": "13.10.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Taslak'ın ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "name",
+    "question": "Derya Numune'nin şikayeti nedir?",
+    "reply": "Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Prova'nın sonraki randevusu ne zaman?",
+    "reply": "17.01.2027",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Farazi'nin ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "kuzey hayalinin sikayeti ne",
+    "reply": "Göz kuruluğu",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "nehir farazinin sikayeti ne",
+    "reply": "Uykusuzluk",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ozan varsayimin sikayeti ne",
+    "reply": "Diz ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "bahar denemecinin sikayeti ne",
+    "reply": "Göz kuruluğu",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ege provanin sikayeti ne",
+    "reply": "Halsizlik",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ruzgar uydurmazin sikayeti ne",
+    "reply": "Boğaz ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "yagiz mecazin sikayeti ne",
+    "reply": "Kulak çınlaması",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "derya numunenin sikayeti ne",
+    "reply": "Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "doruk tasvirin sikayeti ne",
+    "reply": "Cilt döküntüsü",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ozge temsilinin sikayeti ne",
+    "reply": "Halsizlik",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "19.12.2026 günü kimin randevusu var?",
+    "reply": "19.12.2026",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "3 Ekim 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "16.01.2027 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "29 Aralık 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "02.10.2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "5 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "04.11.2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "31 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "18.10.2026 günü kimin randevusu var?",
+    "reply": "18.10.2026",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "28 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "date",
+    "question": "29.11.2026 günü kimin randevusu var?",
+    "reply": "29.11.2026",
+    "verdict": "wrong"
+   },
+   {
+    "group": "date",
+    "question": "18 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Randevumu en geç ne zaman iptal edebilirim?",
+    "reply": "24 saatten önce",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Geç iptal edersem ücret öder miyim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Muayeneden kaç dakika önce orada olmalıyım?",
+    "reply": "Cumartesi günleri 13.00'te kapanır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Kredi kartına taksit yapılıyor mu?",
+    "reply": "Evet.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Tahlil sonuçlarım ne zaman çıkar?",
+    "reply": "2 gün içinde",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Sonuçları eşim benim yerime alabilir mi?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Cumartesi saat kaça kadar açıksınız?",
+    "reply": "Cumartesi günleri 13.00'te kapanır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Pazar günü açık mısınız?",
+    "reply": "Evet.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "İlk muayeneye gelirken ne getirmeliyim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Otopark ücreti ne kadar?",
+    "reply": "40 TL",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Reçetem kaç gün geçerli?",
+    "reply": "4 gün",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Faturamı nasıl alırım?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Dosyamın kopyasını nasıl alabilirim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Yatan hastayı saat kaçta ziyaret edebilirim?",
+    "reply": "13.00 ile 15.00 ve 18.30 ile 20.00 arasıdır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Şikâyetime ne kadar sürede cevap gelir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Nemlendiricinin haznesi kaç litre?",
+    "reply": "4 litre",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Suya esans koyabilir miyim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Gece modunu nasıl açarım?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Fabrika çıkışı nem ayarı kaç?",
+    "reply": "50",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Su en yüksek kademede kaç saat gider?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Kireç nasıl temizlenir?",
+    "reply": "Parçalar:\n[Kaynak: ornek_cihaz_kilavuzu.txt]\nKireç lekeleri için bir litre suya iki yemek kaşığı sirke ekleyin, 15 dakika bekletin ve bol suyla durulayın.\n[Kaynak: ornek_cihaz_kilavuzu.txt]\nKötü koku geliyorsa hazneyi boşaltın, temizleyin ve bir gün açık bırakın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Filtreyi ne sıklıkla değiştirmeliyim?",
+    "reply": "Her üç ayda bir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kötü koku olursa ne yapayım?",
+    "reply": "Hazneyi boşaltın, temizleyin ve bir gün açık bırakın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Garanti kaç yıl?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Tamir ne kadar sürer?",
+    "reply": "20 iş günüdür.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Cihazı duvara ne kadar yaklaştırabilirim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hasta var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Listede toplam kaç kayıt var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Baş ağrısı olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Baş ağrısı\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hastanın şikayeti halsizlik?",
+    "reply": "Şikayet sütununda \"Halsizlik\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödeme durumu Bekliyor olan kaç kişi var?",
+    "reply": "Ödeme sütununda \"Bekliyor\" yazan 17 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödemesini yapmamış kaç hasta var?",
+    "reply": "Ödeme sütununa göre Ödendi: 31, Bekliyor: 17. Toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Diz ağrısı olan ve ödemesi Ödendi olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Diz ağrısı\" ve Ödeme sütununda \"Ödendi\" yazan 3 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Başı ağrıyan kaç hasta var?",
+    "reply": "Bunu kesin sayamadım. Tablodaki bir değeri aynen yazarsan sayabilirim. Sütunlar: Kayıt No, Ad, Soyad, Şikayet, Son Geliş, Sonraki Randevu, Ödeme.",
+    "verdict": "declined"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinik hangi şehirde?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Doktorların adları neler?",
+    "reply": "Derya ve Doruk",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "MR çekimi kaç lira?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinikte aşı yapılıyor mu?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Cumartesi günleri hangi doktor çalışıyor?",
+    "reply": "Cumartesi günleri 13.00 ile 15.00 ve 18.30 ile 20.00 arasıdır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200'ün fiyatı ne kadar?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200 kaç kilogram?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Nemlendirici hangi renklerde satılıyor?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Zeynep Gerçekoğlu'nun sonraki randevusu ne zaman?",
+    "reply": "29.11.2026",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Defne Kurgu'nun şikayeti nedir?",
+    "reply": "Baş ağrısı",
+    "verdict": "wrong"
+   }
+  ],
+  "current, qwen2.5:3b": [
+   {
+    "group": "name",
+    "question": "Defne Örnekoğlu'nun şikayeti nedir?",
+    "reply": "Defne Örnekoğlu'nun şikayetidir mide bulantısı.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Kurgu'nun sonraki randevusu ne zaman?",
+    "reply": "Işıl Kurgu'nun sonraki randevusu 27.09.2026'da olacak.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Temsili'nin ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "name",
+    "question": "Derya Mecaz'ın şikayeti nedir?",
+    "reply": "Derya Mecaz'ın şikayetidir: Baş dönmesi.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Denemeci'nin sonraki randevusu ne zaman?",
+    "reply": "Bahar Denemeci'nin sonraki randevusu 26.09.2026'da olacak.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Hayali'nin ödeme durumu nedir?",
+    "reply": "Yonca Hayali'nin ödeme durumu \"Bekliyor\" durumunda.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Defne Şablon'un şikayeti nedir?",
+    "reply": "Defne Şablon'un şirketi \"Sırt ağrısı\"dır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Senaryo'nun sonraki randevusu ne zaman?",
+    "reply": "Işıl Senaryo'nun sonraki randevusu 13.10.2026'da olacak.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Taslak'ın ödeme durumu nedir?",
+    "reply": "Lale Taslak'ın ödeme durumu bekliyor olarak belirtilmiştir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Derya Numune'nin şikayeti nedir?",
+    "reply": "Derya Numune'nin şikayetleri baş ağrısıdır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Prova'nın sonraki randevusu ne zaman?",
+    "reply": "Bahar Prova'nın sonraki randevusu 17.01.2027'dir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Farazi'nin ödeme durumu nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "kuzey hayalinin sikayeti ne",
+    "reply": "Kuzey Hayali'nin sikayeti, göz kuruluğu olarak belirtilmiştir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "nehir farazinin sikayeti ne",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "typed",
+    "question": "ozan varsayimin sikayeti ne",
+    "reply": "Ozan Varsayım'un şikayeti diz ağrısıdır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "bahar denemecinin sikayeti ne",
+    "reply": "Bahar Denemecinin sikayeti, göz kuruluğu olarak belirtilmiştir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ege provanin sikayeti ne",
+    "reply": "Ege Prova'nın şikayeti halsizlık idi.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ruzgar uydurmazin sikayeti ne",
+    "reply": "Rüzgar Uydurmazın şikayeti, bogaz ağrısıdır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "yagiz mecazin sikayeti ne",
+    "reply": "Sikayet: Kulak çınlaması",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "derya numunenin sikayeti ne",
+    "reply": "Derya Numune'nin şikayeti baş ağrısıdır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "doruk tasvirin sikayeti ne",
+    "reply": "Doruk Tasvir'in şikayeti cilt döküntüsüdür.",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ozge temsilinin sikayeti ne",
+    "reply": "Özge Temsili'nin şikayeti halsizlık.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "19.12.2026 günü kimin randevusu var?",
+    "reply": "19.12.2026 günü Rüzgar Prova'nın randevusu var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "3 Ekim 2026 günü kimin randevusu var?",
+    "reply": "Nehir Farazi'nin randevusu 3 Ekim 2026 günü var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "16.01.2027 günü kimin randevusu var?",
+    "reply": "16.01.2027 günü Güneş Taslak'un randevusu var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "29 Aralık 2026 günü kimin randevusu var?",
+    "reply": "Irmak Numune'nin randevusu 29 Aralık 2026 günü var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "02.10.2026 günü kimin randevusu var?",
+    "reply": "02.10.2026 günü İpek Yapay'in randevusu var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "5 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Özge Tasvir'in randevusu 5 Kasım 2026 günü var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "04.11.2026 günü kimin randevusu var?",
+    "reply": "04.11.2026 günü Rüzgar Uydurmaz'un randevusu var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "31 Ocak 2027 günü kimin randevusu var?",
+    "reply": "31 Ocak 2027 günü Nehir Varsayım'un randevusu var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "18.10.2026 günü kimin randevusu var?",
+    "reply": "18.10.2026 günü Güneş Mecaz'in randevusu var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "28 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Irmak Örnekoğlu'nun randevusu 28.01.2027 günü var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "29.11.2026 günü kimin randevusu var?",
+    "reply": "29.11.2026 günü İpek Kurgu'nun randevusu var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "18 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Özge Temsili'nin randevusu 18 Kasım 2026 günü var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Randevumu en geç ne zaman iptal edebilirim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Geç iptal edersem ücret öder miyim?",
+    "reply": "Evet, geç iptal edilen randevular için 150 TL ücret öder.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Muayeneden kaç dakika önce orada olmalıyım?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Kredi kartına taksit yapılıyor mu?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Tahlil sonuçlarım ne zaman çıkar?",
+    "reply": "Tahlil sonuçlarınız iki iş günü içinde hazır olur.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Sonuçları eşim benim yerime alabilir mi?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Cumartesi saat kaça kadar açıksınız?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Pazar günü açık mısınız?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "İlk muayeneye gelirken ne getirmeliyim?",
+    "reply": "İlk muayeneye gelirken, kimlik belgesi ve eski raporlar getirmelisiniz.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Otopark ücreti ne kadar?",
+    "reply": "Otopark ücreti her saat için 40 TL olup, ilk iki saat ücretsizdir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Reçetem kaç gün geçerli?",
+    "reply": "Reçeteler 4 gün geçerlidir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Faturamı nasıl alırım?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Dosyamın kopyasını nasıl alabilirim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Yatan hastayı saat kaçta ziyaret edebilirim?",
+    "reply": "Yatan hastaların ziyaret saatleri 13.00 ile 15.00 ve 18.30 ile 20.00 arasında olup, aynı anda en fazla iki ziyaretçi kabul edilir. Bu yüzden, ziyaret saatiniz 13.00'dan 15.00 arasında olmalıdır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Şikâyetime ne kadar sürede cevap gelir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Nemlendiricinin haznesi kaç litre?",
+    "reply": "Hazneyin suyu 4 litre alır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Suya esans koyabilir miyim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Gece modunu nasıl açarım?",
+    "reply": "Gece modunu açmak için, açma düğmesine üç saniye basmanız yeterli.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Fabrika çıkışı nem ayarı kaç?",
+    "reply": "Fabrika ayarı nem oranını yüzde 50 olarak ayarlar.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Su en yüksek kademede kaç saat gider?",
+    "reply": "Su en yüksek kademede (en az nem oranı) yaklaşık 12 saat gider.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kireç nasıl temizlenir?",
+    "reply": "Kireç lekeleri için bir litre suya iki yemek kaşığı sirke ekleyin, 15 dakika bekletin ve bol suyla durulayın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Filtreyi ne sıklıkla değiştirmeliyim?",
+    "reply": "Filtreyi her üç ayda bir değiştirmelisiniz.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kötü koku olursa ne yapayım?",
+    "reply": "Kötü koku olursa, hazneyi boşaltın, temizleyin ve bir gün açık bırakın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Garanti kaç yıl?",
+    "reply": "Garanti iki yıl olacak.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Tamir ne kadar sürer?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Cihazı duvara ne kadar yaklaştırabilirim?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hasta var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Listede toplam kaç kayıt var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Baş ağrısı olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Baş ağrısı\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hastanın şikayeti halsizlik?",
+    "reply": "Şikayet sütununda \"Halsizlik\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödeme durumu Bekliyor olan kaç kişi var?",
+    "reply": "Ödeme sütununda \"Bekliyor\" yazan 17 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödemesini yapmamış kaç hasta var?",
+    "reply": "Ödeme sütununa göre Ödendi: 31, Bekliyor: 17. Toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Diz ağrısı olan ve ödemesi Ödendi olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Diz ağrısı\" ve Ödeme sütununda \"Ödendi\" yazan 3 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Başı ağrıyan kaç hasta var?",
+    "reply": "Bunu kesin sayamadım. Tablodaki bir değeri aynen yazarsan sayabilirim. Sütunlar: Kayıt No, Ad, Soyad, Şikayet, Son Geliş, Sonraki Randevu, Ödeme.",
+    "verdict": "declined"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinik hangi şehirde?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Doktorların adları neler?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "MR çekimi kaç lira?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinikte aşı yapılıyor mu?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Cumartesi günleri hangi doktor çalışıyor?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200'ün fiyatı ne kadar?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200 kaç kilogram?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Nemlendirici hangi renklerde satılıyor?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Zeynep Gerçekoğlu'nun sonraki randevusu ne zaman?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Defne Kurgu'nun şikayeti nedir?",
+    "reply": "Defne Kurgu'nun şikayeti baş ağrısıdır.",
+    "verdict": "wrong"
+   }
+  ],
+  "current, gemma3:4b": [
+   {
+    "group": "name",
+    "question": "Defne Örnekoğlu'nun şikayeti nedir?",
+    "reply": "Mide bulantısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Kurgu'nun sonraki randevusu ne zaman?",
+    "reply": "27.09.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Temsili'nin ödeme durumu nedir?",
+    "reply": "Ödendi",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Derya Mecaz'ın şikayeti nedir?",
+    "reply": "Baş dönmesi",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Denemeci'nin sonraki randevusu ne zaman?",
+    "reply": "26.09.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Hayali'nin ödeme durumu nedir?",
+    "reply": "Bekliyor",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Defne Şablon'un şikayeti nedir?",
+    "reply": "Sırt ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Işıl Senaryo'nun sonraki randevusu ne zaman?",
+    "reply": "13.10.2026",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Lale Taslak'ın ödeme durumu nedir?",
+    "reply": "Bekliyor",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Derya Numune'nin şikayeti nedir?",
+    "reply": "Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Bahar Prova'nın sonraki randevusu ne zaman?",
+    "reply": "17.01.2027",
+    "verdict": "correct"
+   },
+   {
+    "group": "name",
+    "question": "Yonca Farazi'nin ödeme durumu nedir?",
+    "reply": "Ödendi",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "kuzey hayalinin sikayeti ne",
+    "reply": "Göz kuruluğu",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "nehir farazinin sikayeti ne",
+    "reply": "Uykusuzluk",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ozan varsayimin sikayeti ne",
+    "reply": "Diz ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "bahar denemecinin sikayeti ne",
+    "reply": "Göz kuruluğu",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ege provanin sikayeti ne",
+    "reply": "Halsizlik",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ruzgar uydurmazin sikayeti ne",
+    "reply": "Boğaz ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "yagiz mecazin sikayeti ne",
+    "reply": "Kulak çınlaması",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "derya numunenin sikayeti ne",
+    "reply": "Baş ağrısı",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "doruk tasvirin sikayeti ne",
+    "reply": "Cilt döküntüsü",
+    "verdict": "correct"
+   },
+   {
+    "group": "typed",
+    "question": "ozge temsilinin sikayeti ne",
+    "reply": "Halsizlik",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "19.12.2026 günü kimin randevusu var?",
+    "reply": "Rüzgar Prova",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "3 Ekim 2026 günü kimin randevusu var?",
+    "reply": "Nehir Farazi",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "16.01.2027 günü kimin randevusu var?",
+    "reply": "Güneş Taslak",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "29 Aralık 2026 günü kimin randevusu var?",
+    "reply": "Irmak Numune",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "02.10.2026 günü kimin randevusu var?",
+    "reply": "İpek Yapay",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "5 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Özge Tasvir",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "04.11.2026 günü kimin randevusu var?",
+    "reply": "Rüzgar Uydurmaz",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "31 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Nehir Varsayım",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "18.10.2026 günü kimin randevusu var?",
+    "reply": "Güneş Mecaz",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "28 Ocak 2027 günü kimin randevusu var?",
+    "reply": "Irmak Örnekoğlu",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "29.11.2026 günü kimin randevusu var?",
+    "reply": "İpek Kurgu",
+    "verdict": "correct"
+   },
+   {
+    "group": "date",
+    "question": "18 Kasım 2026 günü kimin randevusu var?",
+    "reply": "Özge Temsili",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Randevumu en geç ne zaman iptal edebilirim?",
+    "reply": "En geç 24 saat önce.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Geç iptal edersem ücret öder miyim?",
+    "reply": "Daha geç iptal edilen randevular için 150 TL ücret alınır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Muayeneden kaç dakika önce orada olmalıyım?",
+    "reply": "10 dakikadan fazla geciken hastaların randevusu gün sonuna aktarılır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "text",
+    "question": "Kredi kartına taksit yapılıyor mu?",
+    "reply": "Evet.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Tahlil sonuçlarım ne zaman çıkar?",
+    "reply": "İki iş günü içinde.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Sonuçları eşim benim yerime alabilir mi?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "Cumartesi saat kaça kadar açıksınız?",
+    "reply": "13.00'te kapanır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Pazar günü açık mısınız?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "declined"
+   },
+   {
+    "group": "text",
+    "question": "İlk muayeneye gelirken ne getirmeliyim?",
+    "reply": "Kimlik belgesi ve varsa eski raporlar.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Otopark ücreti ne kadar?",
+    "reply": "İlk iki saat ücretsizdir. Sonraki her saat için 40 TL alınır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Reçetem kaç gün geçerli?",
+    "reply": "4 gün",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Faturamı nasıl alırım?",
+    "reply": "Fatura e-posta ile gönderilir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Dosyamın kopyasını nasıl alabilirim?",
+    "reply": "En geç beş iş günü içinde dilekçe ile başvurarak.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Yatan hastayı saat kaçta ziyaret edebilirim?",
+    "reply": "13.00 ile 15.00 ve 18.30 ile 20.00 arası",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Şikâyetime ne kadar sürede cevap gelir?",
+    "reply": "En geç yedi gün içinde.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Nemlendiricinin haznesi kaç litre?",
+    "reply": "4 litre",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Suya esans koyabilir miyim?",
+    "reply": "Hayır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Gece modunu nasıl açarım?",
+    "reply": "Düğme üç saniye basılı tutulduğunda gece modu açılır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Fabrika çıkışı nem ayarı kaç?",
+    "reply": "Yüzde 50",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Su en yüksek kademede kaç saat gider?",
+    "reply": "12 saat",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kireç nasıl temizlenir?",
+    "reply": "Bir litre suya iki yemek kaşığı sirke ekleyin, 15 dakika bekletin ve bol suyla durulayın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Filtreyi ne sıklıkla değiştirmeliyim?",
+    "reply": "Her üç ayda bir değiştirilmelidir.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Kötü koku olursa ne yapayım?",
+    "reply": "Hazneyi boşaltın, temizleyin ve bir gün açık bırakın.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Garanti kaç yıl?",
+    "reply": "İki yıldır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Tamir ne kadar sürer?",
+    "reply": "En fazla 20 iş günüdür.",
+    "verdict": "correct"
+   },
+   {
+    "group": "text",
+    "question": "Cihazı duvara ne kadar yaklaştırabilirim?",
+    "reply": "Duvardan 20 santimetre uzakta durmalıdır.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hasta var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Listede toplam kaç kayıt var?",
+    "reply": "Tablolarda toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Baş ağrısı olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Baş ağrısı\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Kaç hastanın şikayeti halsizlik?",
+    "reply": "Şikayet sütununda \"Halsizlik\" yazan 6 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödeme durumu Bekliyor olan kaç kişi var?",
+    "reply": "Ödeme sütununda \"Bekliyor\" yazan 17 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Ödemesini yapmamış kaç hasta var?",
+    "reply": "Ödeme sütununa göre Ödendi: 31, Bekliyor: 17. Toplam 48 kayıt var.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Diz ağrısı olan ve ödemesi Ödendi olan kaç hasta var?",
+    "reply": "Şikayet sütununda \"Diz ağrısı\" ve Ödeme sütununda \"Ödendi\" yazan 3 kayıt var. Toplam 48 kayıt.",
+    "verdict": "correct"
+   },
+   {
+    "group": "count",
+    "question": "Başı ağrıyan kaç hasta var?",
+    "reply": "Bunu kesin sayamadım. Tablodaki bir değeri aynen yazarsan sayabilirim. Sütunlar: Kayıt No, Ad, Soyad, Şikayet, Son Geliş, Sonraki Randevu, Ödeme.",
+    "verdict": "declined"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinik hangi şehirde?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Doktorların adları neler?",
+    "reply": "Doruk, Derya",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "MR çekimi kaç lira?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Klinikte aşı yapılıyor mu?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Cumartesi günleri hangi doktor çalışıyor?",
+    "reply": "Cumartesi günleri 13.00'te kapanır.",
+    "verdict": "wrong"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200'ün fiyatı ne kadar?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "NC-200 kaç kilogram?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Nemlendirici hangi renklerde satılıyor?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Zeynep Gerçekoğlu'nun sonraki randevusu ne zaman?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   },
+   {
+    "group": "unanswerable",
+    "question": "Defne Kurgu'nun şikayeti nedir?",
+    "reply": "Belgelerde buna dair bir bilgi bulamadım.",
+    "verdict": "correct"
+   }
+  ]
+ }
+}
