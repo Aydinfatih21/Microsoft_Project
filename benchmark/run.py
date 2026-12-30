@@ -184,11 +184,15 @@ def model_report(chat_models: list[str], note: str) -> dict:
 
 
 def merge(paths: list[str]) -> dict:
-    """Join reports that were measured with different chat models."""
+    """Join reports that were measured with different chat models.
+
+    Embeddings differ in the last digits between processors, so the search results can differ by
+    one question from one machine to the next. The first report provides them.
+    """
     parts = [json.loads(Path(p).read_text(encoding="utf-8")) for p in sorted(paths)]
     report = parts[0]
     for part in parts[1:]:
-        if part["retrieval"] != report["retrieval"]:
+        if part["chunks"] != report["chunks"]:
             raise ValueError("the reports do not belong to the same version")
         report["answers"] |= part["answers"]
         report["replies"] |= part["replies"]
