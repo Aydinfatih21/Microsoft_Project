@@ -1,6 +1,6 @@
 # Ask questions about Turkish documents, offline
 
-[![tests](https://github.com/Aydinfatih21/microsoft_project/actions/workflows/tests.yml/badge.svg)](https://github.com/Aydinfatih21/microsoft_project/actions/workflows/tests.yml)
+[![tests](https://github.com/Aydinfatih21/microsoft_project/actions/workflows/tests.yml/badge.svg)](https://github.com/Aydinfatih21/microsoft_project/actions/workflows/tests.yml) [Türkçe](README.tr.md)
 
 Load a PDF or a text file, ask in Turkish and get an answer together with the passages it is based on. The embedding model and
 the chat model run on your own computer, which matters for documents that may not be uploaded anywhere, such as patient
