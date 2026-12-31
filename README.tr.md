@@ -63,6 +63,20 @@ kuralları, bisiklet kılavuzu). Her hücre dört sohbet modelinin toplam doğru
 yaradı. Uygulama, doğru eksi yanlış farkı en yüksek olan seçeneği kullanıyor: kod sözcüklü kısa metin ve liste hâlinde yalnızca eşleşen
 satırlar.
 
+**Tarih aralıkları ve tam listeler.** "1 Aralık'tan sonra kimlerin randevusu var?" sorusu üç parçaya değil, bütün tabloya bakmayı
+gerektirir. Bu soruları dil modeli değil, kod cevaplıyor. Kod yazılırken yalnızca klinik tablosuyla ilgili 18 soru kullanıldı. Kütüphane
+tablosuyla ilgili 18 soru önceden yazılmıştı ve ilk kez en sonda soruldu:
+
+| | Doğru | Bulamadı | Yanlış |
+|---|---|---|---|
+| Klinik, kod yazılırken kullanılan | 18 | 0 | 0 |
+| Kütüphane, ilk soruşta | 15 | 3 | 0 |
+| Kütüphane, üç eksik giderilince | 18 | 0 | 0 |
+
+Doğru, sayının tam tutması ya da listede doğru adların hepsinin bulunması ve başka ad olmaması demek. 36 sorunun 7'si bilerek belirsiz,
+örneğin tabloda iki tarih sütunu olduğu için. Bunlarda cevap vermemek doğru sayılıyor. Önceki sürüm bütün aralıkları reddediyor, en fazla üç
+kişi sayabiliyordu ([sorular](benchmark/filters.py), [sonuçlar](benchmark/results_filters.json)).
+
 Her şey [benchmark/](benchmark) klasöründe: [sorular](benchmark/questions.py), bütün cevaplar
 ([son ölçüm](benchmark/results_models.json), [komut metni karşılaştırması](benchmark/results_tuning.json)) ve kod. Cevapları başka bir dil
 modeli değil, sabit kurallar değerlendiriyor.
@@ -88,8 +102,8 @@ Türkçe kelimeleri beş harfte kesmek kaba görünür, ama aramada tam bir kök
 flowchart LR
     file[PDF ya da TXT] --> parse[Tablo satırları ve metin parçaları]
     parse --> embed[Gömme modeli] --> db[(SQLite)]
-    q[Soru] --> count{"Kaç tane?"}
-    count -->|evet| code[Satırları kod sayar] --> answer[Cevap]
+    q[Soru] --> count{"Kaç tane? Hepsini listele?"}
+    count -->|evet| code[Satırları kod süzer] --> answer[Cevap]
     count -->|hayır| search["Arama: kelimeler (BM25) + gömmeler"]
     db --> search --> chat[Sohbet modeli] --> answer
     db --> code
@@ -125,8 +139,9 @@ Adres ve modeller kenar çubuğundan da değiştirilebilir. *Uydurma örnek dosy
 - Ölçüm belgeleri yapay ve küçüktür. Bilinen hataların giderilip giderilmediğini gösterir, uygulamanın senin belgelerindeki başarısını
   göstermez.
 - Her sayfada tek bir tablo, tablo olarak okunur. Taranmış sayfalarda metin yoktur, önce OCR gerekir.
-- Sayma, tablodaki değerleri birebir yazılınca ve basit olumsuzlukla çalışır. "30 Kasım'dan sonra" gibi aralıklar reddedilir.
-- Modele yalnızca üç parça gider, bu yüzden "… olan herkesi listele" gibi sorulara eksik cevap verir.
+- Sayma ve listeleme, tablodaki değerleri birebir yazılınca, tarihlerle ve aylarla çalışır. "Yarın", "en yakın" ya da "40 yaşından
+  büyük" gibi sorular reddedilir.
+- Diğer sorular üç parçadan cevaplanır. Uzun bir metnin daha fazlasını gerektiren soruya eksik cevap verir.
 - Kullanıcı hesabı yoktur. Gerçek hasta verisiyle ağa açma.
 
 ## Dosyalar
@@ -136,7 +151,7 @@ app.py               kullanıcı arayüzü (Streamlit)
 localrag/            belge okuma, arama, sayma, kayıt, model bağlantısı
 benchmark/           ilk sürüm, sorular, komut metni karşılaştırması, kayıtlı sonuçlar
 examples/            yapay belgeler ve onları üreten kod
-tests/               modellerin yerine sahtesini kullanan 82 test
+tests/               modellerin yerine sahtesini kullanan 101 test
 ```
 
 `python -m benchmark.run` model gerektirmeyen ölçümleri tekrarlar. Diğerleri GitHub'da çalışır: ölçüm için adı `bench/`, komut metni

@@ -1,6 +1,6 @@
 import json
 
-from benchmark import run
+from benchmark import filters, run
 from benchmark.questions import genitive, judge, questions
 from benchmark.table import tables
 
@@ -34,3 +34,9 @@ def test_readme_shows_the_stored_results():
     readme = (run.HERE.parent / "README.md").read_text(encoding="utf-8")
     for line in tables(*results):
         assert line in readme
+
+
+def test_stored_filter_results_are_current():
+    stored = json.loads((run.HERE / "results_filters.json").read_text(encoding="utf-8"))
+    assert stored["now"] == filters.report()
+    assert stored["first_try"]["library"]["correct"] == 15

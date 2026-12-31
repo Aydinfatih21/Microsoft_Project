@@ -17,9 +17,9 @@ _GENERIC = frozenset(
     "hasta hastanin hastalar kisi kisinin kayit kaydin kayitli satir sayisi tane toplam toplamda su an "
     "listede tabloda belgede belgelerde dosyada sistemde bulunuyor mevcut icinde".split()
 )
-# "30.11.2026'dan sonra kaç hasta": ranges are not implemented, so refuse instead of counting something else.
+# "30.11.2026'dan sonra kaç hasta": filters.py handles ranges. Here, refuse instead of counting something else.
 _RANGE = re.compile(r"\b(?:sonra|once|kadar|arasi|arasinda|itibaren|beri)\b")
-_NEGATION = re.compile(r"\b(?:degil|disinda|haric|olmayan)")
+NEGATION = re.compile(r"\b(?:degil|disinda|haric|olmayan)")
 MAX_VALUES = 12  # a column with more distinct values is not a category
 
 
@@ -67,7 +67,7 @@ def count(question: str, chunks: Sequence[Chunk]) -> str | None:
         what = " ve ".join(
             f"{name} sütununda " + " ya da ".join(f'"{v}"' for v in sorted(values)) for name, values in wanted.items()
         )
-        if _NEGATION.search(asked):
+        if NEGATION.search(asked):
             if len(wanted) > 1:
                 return None  # unclear which of the conditions is negated
             return f"{what} yazan {matching} kayıt, yazmayan {len(rows) - matching} kayıt var."

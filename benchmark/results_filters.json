@@ -1,0 +1,27 @@
+{
+ "first_try": {
+  "clinic": {
+   "correct": 18,
+   "not_correct": []
+  },
+  "library": {
+   "correct": 15,
+   "declined": 3,
+   "not_correct": [
+    "Veriliş tarihi 20.11.2026'dan itibaren olan kayıt sayısı kaç?",
+    "Sessiz Vadi kitabını alan kişiler kimler?",
+    "Teslim tarihi 5 Kasım'dan sonra olan kaç kişi var?"
+   ]
+  }
+ },
+ "now": {
+  "clinic": {
+   "correct": 18,
+   "not_correct": []
+  },
+  "library": {
+   "correct": 18,
+   "not_correct": []
+  }
+ }
+}

@@ -5,8 +5,10 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from .counting import count, is_count_question
+from .counting import is_count_question
 from .documents import Chunk, load
+from .filters import answer as answer_from_table
+from .filters import is_list_question
 from .retrieval import Hit, Index, drop_weaker_rows
 from .store import Store
 from .text import is_looping, normalize
@@ -87,17 +89,18 @@ class Assistant:
             return Answer(f"Belgeler başka bir gömme modeliyle işlenmiş. '{current}' ile yeniden yükle.", "none")
 
         chunks, nothing = self.index.chunks, NOTHING
-        counting = is_count_question(question)
-        if counting:
-            if counted := count(question, chunks):
-                return Answer(counted, "computed")
+        counting, listing = is_count_question(question), is_list_question(question)
+        if counting or listing:
+            if computed := answer_from_table(question, chunks):
+                return Answer(computed, "computed")
             if columns := dict.fromkeys(name for c in chunks for name in c.fields):
-                nothing = ("Bunu kesin sayamadım. Tablodaki bir değeri aynen yazarsan sayabilirim. "
+                failed = "Bunu kesin sayamadım" if counting else "Bu listeyi eksiksiz çıkaramadım"
+                nothing = (f"{failed}. Sütunun adını ve tablodaki bir değeri ya da tarihi aynen yazarsan yapabilirim. "
                            f"Sütunlar: {', '.join(columns)}.")  # fmt: skip
 
-        # On a count question the model must not see table rows: it would count the three
-        # rows in front of it and present that as the total.
-        hits = self.index.search(question, self.model.embed([question])[0], rows=not counting)
+        # On these questions the model must not see table rows: it would take the three
+        # rows in front of it for the whole table.
+        hits = self.index.search(question, self.model.embed([question])[0], rows=not (counting or listing))
         # Neither a shared word nor a similar meaning: do not even ask the model.
         if all(h.keyword == 0 and h.cosine < MIN_COSINE for h in hits):
             return Answer(nothing, "none", hits)

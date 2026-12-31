@@ -5,8 +5,8 @@ import re
 
 _LOWER = str.maketrans("İI", "iı")
 _FOLD = str.maketrans("çğıöşüâîû", "cgiosuaiu")
-_MONTHS = "ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik".split()
-_NAMED_DATE = re.compile(rf"\b(\d{{1,2}}) ({'|'.join(_MONTHS)})\w*(?: (\d{{4}})\b)?")
+MONTHS = "ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik".split()
+_NAMED_DATE = re.compile(rf"\b(\d{{1,2}}) ({'|'.join(MONTHS)})\w*(?: (\d{{4}})\b)?")
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
 _NUMERIC_DATE = re.compile(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b")
 _FULL_DATE = re.compile(r"\d\d\.\d\d\.\d{4}")
@@ -39,7 +39,7 @@ def normalize(text: str) -> str:
     def date(day: str, month: int, year: str | None) -> str:
         return f"{int(day):02}.{month:02}" + (f".{year}" if year else "")
 
-    text = _NAMED_DATE.sub(lambda m: date(m[1], _MONTHS.index(m[2]) + 1, m[3]), fold(text))
+    text = _NAMED_DATE.sub(lambda m: date(m[1], MONTHS.index(m[2]) + 1, m[3]), fold(text))
     text = _ISO_DATE.sub(lambda m: date(m[3], int(m[2]), m[1]), text)
     return _NUMERIC_DATE.sub(lambda m: date(m[1], int(m[2]), m[3]), text)
 

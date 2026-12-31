@@ -64,6 +64,20 @@ out of 216:
 every prompt. The app uses the variant with the most right minus wrong answers: the short prompt with a code word and only
 matching rows, shown as lists.
 
+**Date ranges and complete lists.** "Who has an appointment after 1 December?" needs the whole table, not three passages. Code
+answers such questions, without a language model. While it was written, only 18 questions about the clinic table were used. Another
+18 questions about a library table had been written before and were asked for the first time at the end:
+
+| | Right | Declined | Wrong |
+|---|---|---|---|
+| Clinic, used while writing the code | 18 | 0 | 0 |
+| Library, first time asked | 15 | 3 | 0 |
+| Library, after fixing the three gaps | 18 | 0 | 0 |
+
+Right means the exact number, or every name on the list and no other. Seven of the 36 questions are unclear on purpose, for
+example because the table has two date columns. There, declining is the right answer. The version before this one declined every
+range and could name at most three people ([questions](benchmark/filters.py), [results](benchmark/results_filters.json)).
+
 Everything is stored in [benchmark/](benchmark): the [questions](benchmark/questions.py), every reply
 ([final run](benchmark/results_models.json), [comparison of prompts](benchmark/results_tuning.json)) and the code. Replies are
 judged by fixed patterns, not by another language model.
@@ -89,8 +103,8 @@ Cutting Turkish words after five letters sounds crude, but works about as well f
 flowchart LR
     file[PDF or TXT] --> parse[Table rows and text passages]
     parse --> embed[Embedding model] --> db[(SQLite)]
-    q[Question] --> count{"How many?"}
-    count -->|yes| code[Count rows in code] --> answer[Answer]
+    q[Question] --> count{"How many? List all?"}
+    count -->|yes| code[Filter rows in code] --> answer[Answer]
     count -->|no| search["Search: words (BM25) + embeddings"]
     db --> search --> chat[Chat model] --> answer
     db --> code
@@ -126,8 +140,9 @@ Address and models can also be changed in the sidebar. The button *Uydurma örne
 - The benchmark documents are synthetic and small. They show whether the known faults are gone, not how the app does on your
   documents.
 - One table per page is read as a table. Scanned pages contain no text and need OCR first.
-- Counting understands exact values from the table and plain negation. Ranges such as "after 30 November" are refused.
-- Only three passages reach the model, so questions like "list everyone who..." get incomplete answers.
+- Counts and lists understand exact values from the table, dates and months. "Tomorrow", "the next one" or "older than 40" are
+  declined.
+- Everything else is answered from three passages, so a question that needs more of a long text gets an incomplete answer.
 - The app has no user accounts. Do not open it to a network with real patient data.
 
 ## Files
@@ -137,7 +152,7 @@ app.py               user interface (Streamlit)
 localrag/            parsing, search, counting, storage, model access
 benchmark/           first version, questions, comparison of prompts, stored results
 examples/            synthetic documents and their generator
-tests/               82 tests with a stand-in for the models
+tests/               101 tests with a stand-in for the models
 ```
 
 `python -m benchmark.run` repeats the measurements that need no model. The others run on GitHub: push a branch whose name starts
