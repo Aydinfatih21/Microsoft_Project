@@ -147,5 +147,5 @@ with `bench/` for the benchmark or `tuning/` for the comparison of prompts.
 
 Fatih Aydın, Electrical and Electronics Engineering, Dicle University.
 
-This version was developed with Claude (Anthropic) as an AI assistant, which wrote most of the code and text. Code: MIT license.
+Code: MIT license.
 All people and institutions in the example files are invented.

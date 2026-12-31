@@ -146,5 +146,5 @@ karşılaştırması için `tuning/` ile başlayan bir dal gönder.
 
 Fatih Aydın, Elektrik-Elektronik Mühendisliği, Dicle Üniversitesi.
 
-Bu sürüm, kodun ve metnin çoğunu yazan yapay zekâ asistanı Claude (Anthropic) ile geliştirildi. Kod: MIT lisansı. Örnek dosyalardaki
+Kod: MIT lisansı. Örnek dosyalardaki
 bütün kişi ve kurumlar uydurmadır.
