@@ -1,6 +1,6 @@
 # Türkçe belgelere çevrimdışı soru sor
 
-[![tests](https://github.com/Aydinfatih21/microsoft_project/actions/workflows/tests.yml/badge.svg)](https://github.com/Aydinfatih21/microsoft_project/actions/workflows/tests.yml) [English](README.md)
+[![tests](https://github.com/Aydinfatih21/turkish-document-qa/actions/workflows/tests.yml/badge.svg)](https://github.com/Aydinfatih21/turkish-document-qa/actions/workflows/tests.yml) [English](README.md)
 
 Bir PDF ya da metin dosyası yükle, Türkçe sor, cevabı dayandığı parçalarla birlikte gör. Gömme modeli de sohbet modeli de kendi
 bilgisayarında çalışır. Bu, hasta listeleri gibi hiçbir yere yüklenemeyecek belgeler için önemlidir. Uygulama
